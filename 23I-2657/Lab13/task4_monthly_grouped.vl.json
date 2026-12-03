@@ -1,0 +1,111 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Task 4: Monthly average PM2.5 by station",
+    "subtitle": "Missing readings excluded"
+  },
+  "width": 420,
+  "height": 280,
+  "data": {
+    "url": "https://raw.githubusercontent.com/tayyaba2657/DAV-Fall26-Section5A/main/23I-2657/Lab13/air_quality.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "pm25": "number",
+        "temperature_c": "number",
+        "wind_speed_kmh": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.pm25)"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "date",
+      "timeUnit": "month",
+      "type": "ordinal",
+      "title": "Month",
+      "axis": {
+        "labelAngle": 0
+      }
+    },
+    "xOffset": {
+      "field": "station",
+      "type": "nominal",
+      "sort": [
+        "Industrial Zone",
+        "City Center",
+        "Green Park"
+      ]
+    },
+    "y": {
+      "aggregate": "mean",
+      "field": "pm25",
+      "type": "quantitative",
+      "title": "Average PM2.5"
+    }
+  },
+  "layer": [
+    {
+      "mark": "bar",
+      "encoding": {
+        "color": {
+          "field": "station",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Industrial Zone",
+              "City Center",
+              "Green Park"
+            ],
+            "range": [
+              "#d62728",
+              "#ff7f0e",
+              "#2ca02c"
+            ]
+          },
+          "title": "Station"
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "timeUnit": "month",
+            "type": "ordinal",
+            "title": "Month"
+          },
+          {
+            "field": "station",
+            "type": "nominal",
+            "title": "Station"
+          },
+          {
+            "aggregate": "mean",
+            "field": "pm25",
+            "type": "quantitative",
+            "title": "Avg PM2.5",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dy": -6,
+        "fontSize": 10
+      },
+      "encoding": {
+        "text": {
+          "aggregate": "mean",
+          "field": "pm25",
+          "type": "quantitative",
+          "format": ".0f"
+        }
+      }
+    }
+  ]
+}

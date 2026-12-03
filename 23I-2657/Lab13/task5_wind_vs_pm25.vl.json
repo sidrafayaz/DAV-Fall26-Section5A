@@ -1,0 +1,133 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Task 5: Wind speed vs PM2.5",
+    "subtitle": "Lines = linear trend per station"
+  },
+  "width": 450,
+  "height": 320,
+  "data": {
+    "url": "https://raw.githubusercontent.com/tayyaba2657/DAV-Fall26-Section5A/main/23I-2657/Lab13/air_quality.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "pm25": "number",
+        "temperature_c": "number",
+        "wind_speed_kmh": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.pm25)"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "opacity": 0.7
+      },
+      "encoding": {
+        "x": {
+          "field": "wind_speed_kmh",
+          "type": "quantitative",
+          "title": "Wind speed (km/h)"
+        },
+        "y": {
+          "field": "pm25",
+          "type": "quantitative",
+          "title": "PM2.5"
+        },
+        "color": {
+          "field": "station",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Industrial Zone",
+              "City Center",
+              "Green Park"
+            ],
+            "range": [
+              "#d62728",
+              "#ff7f0e",
+              "#2ca02c"
+            ]
+          },
+          "title": "Station"
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "title": "Date",
+            "format": "%d %b %Y"
+          },
+          {
+            "field": "station",
+            "type": "nominal",
+            "title": "Station"
+          },
+          {
+            "field": "pm25",
+            "type": "quantitative",
+            "title": "PM2.5"
+          },
+          {
+            "field": "temperature_c",
+            "type": "quantitative",
+            "title": "Temp (°C)"
+          },
+          {
+            "field": "wind_speed_kmh",
+            "type": "quantitative",
+            "title": "Wind (km/h)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "regression": "pm25",
+          "on": "wind_speed_kmh",
+          "groupby": [
+            "station"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "wind_speed_kmh",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "pm25",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "station",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Industrial Zone",
+              "City Center",
+              "Green Park"
+            ],
+            "range": [
+              "#d62728",
+              "#ff7f0e",
+              "#2ca02c"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
