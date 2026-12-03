@@ -1,0 +1,178 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Task 3: Daily PM2.5 by station (Aug-Oct 2026)",
+    "subtitle": "Dashed line = alert limit 75"
+  },
+  "width": 650,
+  "height": 320,
+  "data": {
+    "url": "https://raw.githubusercontent.com/tayyaba2657/DAV-Fall26-Section5A/main/23I-2657/Lab13/air_quality.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "pm25": "number",
+        "temperature_c": "number",
+        "wind_speed_kmh": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "isValid(datum.pm25)"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "point": true,
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": "Date"
+        },
+        "y": {
+          "field": "pm25",
+          "type": "quantitative",
+          "title": "PM2.5"
+        },
+        "color": {
+          "field": "station",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Industrial Zone",
+              "City Center",
+              "Green Park"
+            ],
+            "range": [
+              "#d62728",
+              "#ff7f0e",
+              "#2ca02c"
+            ]
+          },
+          "title": "Station"
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "title": "Date",
+            "format": "%d %b %Y"
+          },
+          {
+            "field": "station",
+            "type": "nominal",
+            "title": "Station"
+          },
+          {
+            "field": "pm25",
+            "type": "quantitative",
+            "title": "PM2.5"
+          },
+          {
+            "field": "temperature_c",
+            "type": "quantitative",
+            "title": "Temp (°C)"
+          },
+          {
+            "field": "wind_speed_kmh",
+            "type": "quantitative",
+            "title": "Wind (km/h)"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "black",
+        "strokeDash": [
+          6,
+          4
+        ],
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "datum": 75
+        }
+      },
+      "data": {
+        "values": [
+          {}
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 2,
+        "dy": -9,
+        "fontWeight": "bold",
+        "fontSize": 12,
+        "stroke": "white",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "x": {
+          "datum": {
+            "year": 2026,
+            "month": 8,
+            "date": 1
+          },
+          "type": "temporal"
+        },
+        "y": {
+          "datum": 75
+        },
+        "text": {
+          "value": "Alert limit = 75"
+        }
+      },
+      "data": {
+        "values": [
+          {}
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 2,
+        "dy": -9,
+        "fontWeight": "bold",
+        "fontSize": 12
+      },
+      "encoding": {
+        "x": {
+          "datum": {
+            "year": 2026,
+            "month": 8,
+            "date": 1
+          },
+          "type": "temporal"
+        },
+        "y": {
+          "datum": 75
+        },
+        "text": {
+          "value": "Alert limit = 75"
+        }
+      },
+      "data": {
+        "values": [
+          {}
+        ]
+      }
+    }
+  ]
+}

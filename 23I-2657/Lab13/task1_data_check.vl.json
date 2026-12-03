@@ -1,0 +1,172 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": "Task 1: Data check (air_quality.csv)",
+  "data": {
+    "url": "https://raw.githubusercontent.com/tayyaba2657/DAV-Fall26-Section5A/main/23I-2657/Lab13/air_quality.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "pm25": "number",
+        "temperature_c": "number",
+        "wind_speed_kmh": "number"
+      }
+    }
+  },
+  "vconcat": [
+    {
+      "title": "Summary",
+      "width": 160,
+      "transform": [
+        {
+          "calculate": "isValid(datum.pm25) ? 0 : 1",
+          "as": "missing"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "count",
+              "as": "Total rows"
+            },
+            {
+              "op": "sum",
+              "field": "missing",
+              "as": "Missing pm25"
+            },
+            {
+              "op": "distinct",
+              "field": "station",
+              "as": "Stations"
+            }
+          ]
+        },
+        {
+          "fold": [
+            "Total rows",
+            "Missing pm25",
+            "Stations"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 16,
+        "align": "left"
+      },
+      "encoding": {
+        "y": {
+          "field": "key",
+          "type": "nominal",
+          "sort": null,
+          "title": null
+        },
+        "text": {
+          "field": "value",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "title": "Missing PM2.5 by station",
+      "width": 250,
+      "transform": [
+        {
+          "filter": "!isValid(datum.pm25)"
+        }
+      ],
+      "mark": "bar",
+      "encoding": {
+        "y": {
+          "field": "station",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null
+        },
+        "x": {
+          "aggregate": "count",
+          "type": "quantitative",
+          "title": "Missing readings",
+          "axis": {
+            "tickMinStep": 1
+          }
+        },
+        "color": {
+          "field": "station",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Industrial Zone",
+              "City Center",
+              "Green Park"
+            ],
+            "range": [
+              "#d62728",
+              "#ff7f0e",
+              "#2ca02c"
+            ]
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "title": "Rows with missing PM2.5 (excluded from Tasks 2-5)",
+      "width": 260,
+      "transform": [
+        {
+          "filter": "!isValid(datum.pm25)"
+        },
+        {
+          "calculate": "timeFormat(datum.date, '%Y-%m-%d')",
+          "as": "Date"
+        },
+        {
+          "calculate": "datum.station",
+          "as": "Station"
+        },
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "row"
+            }
+          ]
+        },
+        {
+          "fold": [
+            "Date",
+            "Station"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left"
+      },
+      "encoding": {
+        "y": {
+          "field": "row",
+          "type": "ordinal",
+          "axis": null
+        },
+        "x": {
+          "field": "key",
+          "type": "nominal",
+          "sort": [
+            "Date",
+            "Station"
+          ],
+          "title": null,
+          "axis": {
+            "orient": "top",
+            "labelAngle": 0
+          }
+        },
+        "text": {
+          "field": "value",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}
