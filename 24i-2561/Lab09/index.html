@@ -1,0 +1,1249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Enrollment and Structure</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f7f8fa;
+    color: #222;
+}
+h1, h2 {
+    text-align: center;
+}
+h2 {
+    margin-top: 40px;
+}
+.note {
+    text-align: center;
+    color: #555;
+}
+.legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 15px;
+}
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.swatch {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+}
+#treemap, #dendrogram {
+    width: 100%;
+    overflow-x: auto;
+}
+#treemap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: auto;
+}
+#dendrogram svg {
+    display: block;
+    margin: auto;
+}
+.tooltip {
+    position: absolute;
+    background: #222;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.6;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 10;
+}
+.treemap-rect {
+    cursor: pointer;
+}
+.link {
+    fill: none;
+    stroke: #aaa;
+    stroke-width: 1.5px;
+}
+.node circle {
+    stroke: white;
+    stroke-width: 2px;
+}
+.node text {
+    font-size: 12px;
+}
+.department-node {
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>University Course Enrollment and Structure</h1>
+
+<h2>Task 1: Course Enrollment Treemap</h2>
+<div id="treemap-legend" class="legend"></div>
+<div id="treemap"></div>
+
+<h2>Task 2: University Structure Dendrogram</h2>
+<p class="note">Click a department node to collapse or expand its courses.</p>
+<div id="dendrogram"></div>
+
+<hr>
+<h2>Task 3: Flight Route Network</h2>
+<p>Explore flight connections between Pakistani cities. Drag cities to rearrange the network and hover over a city to highlight its routes.</p>
+<div id="flightNetwork"></div>
+
+<hr>
+<h2>Task 4: World Population Choropleth</h2>
+<p>Countries are colored according to population. Hover over a country to view its population.</p>
+<div id="populationMap"></div>
+
+<hr>
+<h2>Task 5: Pakistan Cities Point Map</h2>
+<p>Circle size represents population. Hover over any city to see its details.</p>
+<div id="pakistanMap"></div>
+
+<hr>
+<h2>Task 6: Combined Spatial Encoding Map</h2>
+<p>
+    City position shows location, circle size shows population,
+    circle color shows hub status, and route width shows weekly flights.
+</p>
+<div id="combinedMap"></div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+const tooltip = d3.select("#tooltip");
+
+d3.csv("university.csv", d => ({
+    department: d.department.trim(),
+    course: d.course.trim(),
+    students: +d.students
+})).then(data => {
+
+    data = data.filter(d =>
+        d.department &&
+        d.course &&
+        Number.isFinite(d.students) &&
+        d.students >= 0
+    );
+
+    if (data.length === 0) {
+        throw new Error("No valid data found in university.csv.");
+    }
+
+    const departments = [...new Set(data.map(d => d.department))];
+
+    const departmentColors = d3.scaleOrdinal()
+        .domain(departments)
+        .range(["#4e79a7", "#f28e2b", "#59a14f", "#b07aa1",
+                "#e15759", "#76b7b2", "#edc949", "#af7aa1"]);
+
+    const hierarchyData = {
+        name: "University",
+        children: Array.from(
+            d3.group(data, d => d.department),
+            ([department, courses]) => ({
+                name: department,
+                children: courses.map(d => ({
+                    name: d.course,
+                    value: d.students,
+                    department: d.department,
+                    students: d.students
+                }))
+            })
+        )
+    };
+
+    // TASK 1: TREEMAP
+
+    const treeWidth = 1100;
+    const treeHeight = 650;
+
+    const treemapRoot = d3.hierarchy(hierarchyData)
+        .sum(d => d.value || 0)
+        .sort((a, b) => b.value - a.value);
+
+    d3.treemap()
+        .size([treeWidth, treeHeight])
+        .paddingOuter(5)
+        .paddingTop(28)
+        .paddingInner(3)
+        (treemapRoot);
+
+    const treemapSvg = d3.select("#treemap")
+        .append("svg")
+        .attr("viewBox", `0 0 ${treeWidth} ${treeHeight}`);
+
+    const departmentGroups = treemapSvg.selectAll(".department")
+        .data(treemapRoot.children)
+        .join("g")
+        .attr("class", "department");
+
+    departmentGroups.append("rect")
+        .attr("x", d => d.x0)
+        .attr("y", d => d.y0)
+        .attr("width", d => d.x1 - d.x0)
+        .attr("height", d => d.y1 - d.y0)
+        .attr("fill", "none")
+        .attr("stroke", d => departmentColors(d.data.name))
+        .attr("stroke-width", 3);
+
+    departmentGroups.append("text")
+        .attr("x", d => d.x0 + 8)
+        .attr("y", d => d.y0 + 19)
+        .attr("font-size", 14)
+        .attr("font-weight", "bold")
+        .attr("fill", d => departmentColors(d.data.name))
+        .text(d => d.data.name);
+
+    const cells = treemapSvg.selectAll(".course")
+        .data(treemapRoot.leaves())
+        .join("g")
+        .attr("class", "course")
+        .attr("transform", d => `translate(${d.x0},${d.y0})`);
+
+    cells.append("rect")
+        .attr("class", "treemap-rect")
+        .attr("width", d => Math.max(0, d.x1 - d.x0))
+        .attr("height", d => Math.max(0, d.y1 - d.y0))
+        .attr("fill", d => departmentColors(d.data.department))
+        .attr("stroke", "white")
+        .attr("stroke-width", 2)
+        .on("mousemove", (event, d) => {
+            tooltip
+                .style("opacity", 1)
+                .style("left", (event.pageX + 12) + "px")
+                .style("top", (event.pageY + 12) + "px")
+                .html(
+                    "<strong>Course:</strong> " + d.data.name +
+                    "<br><strong>Department:</strong> " + d.data.department +
+                    "<br><strong>Students:</strong> " + d.data.students
+                );
+        })
+        .on("mouseleave", () => {
+            tooltip.style("opacity", 0);
+        });
+
+    cells.append("text")
+        .attr("x", 6)
+        .attr("y", 18)
+        .attr("fill", "white")
+        .attr("font-size", 12)
+        .attr("font-weight", "bold")
+        .text(d => d.data.name)
+        .each(function(d) {
+            if (this.getComputedTextLength() > d.x1 - d.x0 - 12 ||
+                d.y1 - d.y0 < 25) {
+                d3.select(this).text("");
+            }
+        });
+
+    const legend = d3.select("#treemap-legend")
+        .selectAll(".legend-item")
+        .data(departments)
+        .join("div")
+        .attr("class", "legend-item");
+
+    legend.append("span")
+        .attr("class", "swatch")
+        .style("background-color", d => departmentColors(d));
+
+    legend.append("span")
+        .text(d => d);
+
+    // TASK 2: DENDROGRAM
+
+    const margin = {top: 30, right: 250, bottom: 30, left: 250};
+    const dendroWidth = 1100;
+
+    const dendroRoot = d3.hierarchy(hierarchyData);
+    const rowHeight = 35;
+
+    const dendroHeight = Math.max(
+        500,
+        dendroRoot.leaves().length * rowHeight + margin.top + margin.bottom
+    );
+
+    const dendroSvg = d3.select("#dendrogram")
+        .append("svg")
+        .attr("width", dendroWidth)
+        .attr("height", dendroHeight);
+
+    const dendroGroup = dendroSvg.append("g")
+        .attr("transform", `translate(${margin.left},${margin.top})`);
+
+    const cluster = d3.cluster()
+        .size([
+            dendroHeight - margin.top - margin.bottom,
+            dendroWidth - margin.left - margin.right
+        ]);
+
+    function updateDendrogram() {
+
+        cluster(dendroRoot);
+
+        const nodes = dendroRoot.descendants();
+        const links = dendroRoot.links();
+
+        dendroGroup.selectAll(".link")
+            .data(links, d => d.target.id)
+            .join("path")
+            .attr("class", "link")
+            .attr("d", d3.linkHorizontal()
+                .x(d => d.y)
+                .y(d => d.x));
+
+        const node = dendroGroup.selectAll(".node")
+            .data(nodes, d => d.id)
+            .join(
+                enter => {
+                    const group = enter.append("g")
+                        .attr("class", "node");
+
+                    group.append("circle")
+                        .attr("r", 6);
+
+                    group.append("text")
+                        .attr("dy", "0.32em");
+
+                    return group;
+                }
+            )
+            .attr("transform", d => `translate(${d.y},${d.x})`);
+
+        node.select("circle")
+            .attr("fill", d => ["#e15759", "#4e79a7", "#59a14f"][d.depth])
+            .attr("r", d => d.depth === 0 ? 8 : 6);
+
+        node.select("text")
+            .attr("x", d => d.depth < 2 ? -12 : 12)
+            .attr("text-anchor", d => d.depth < 2 ? "end" : "start")
+            .text(d => d.data.name);
+
+        node.classed("department-node", d => d.depth === 1)
+            .on("click", (event, d) => {
+                if (d.depth !== 1) return;
+
+                if (d.children) {
+                    d._children = d.children;
+                    d.children = null;
+                } else {
+                    d.children = d._children;
+                    d._children = null;
+                }
+
+                updateDendrogram();
+            });
+    }
+
+    dendroRoot.eachBefore((d, i) => {
+        d.id = i;
+    });
+
+    updateDendrogram();
+
+}).catch(error => {
+    console.error(error);
+    d3.select("body")
+        .append("p")
+        .style("color", "red")
+        .text("Could not load university.csv. Check the filename, column names, and Live Server.");
+});
+const flightWidth = 950;
+const flightHeight = 600;
+
+const flightSvg = d3.select("#flightNetwork")
+    .append("svg")
+    .attr("width", flightWidth)
+    .attr("height", flightHeight)
+    .style("border", "1px solid #ccc")
+    .style("max-width", "100%");
+
+const flightTooltip = d3.select("#flightNetwork")
+    .append("div")
+    .style("position", "absolute")
+    .style("background", "white")
+    .style("border", "1px solid #555")
+    .style("padding", "8px")
+    .style("border-radius", "5px")
+    .style("display", "none")
+    .style("pointer-events", "none");
+
+d3.csv("flights.csv", d => ({
+    source: d.source.trim(),
+    target: d.target.trim(),
+    flights: +d.flights
+})).then(data => {
+
+    data = data.filter(d =>
+        d.source && d.target && Number.isFinite(d.flights)
+    );
+
+    const cityNames = Array.from(new Set(
+        data.flatMap(d => [d.source, d.target])
+    ));
+
+    const degree = new Map(cityNames.map(city => [city, 0]));
+
+    data.forEach(d => {
+        degree.set(d.source, degree.get(d.source) + 1);
+        degree.set(d.target, degree.get(d.target) + 1);
+    });
+
+    const nodes = cityNames.map(name => ({
+        id: name,
+        degree: degree.get(name)
+    }));
+
+    const links = data.map(d => ({
+        source: d.source,
+        target: d.target,
+        flights: d.flights
+    }));
+
+    const linkWidth = d3.scaleLinear()
+        .domain(d3.extent(data, d => d.flights))
+        .range([1, 7]);
+
+    const nodeRadius = d3.scaleSqrt()
+        .domain([0, d3.max(nodes, d => d.degree) || 1])
+        .range([7, 22]);
+
+    const link = flightSvg.append("g")
+        .selectAll("line")
+        .data(links)
+        .join("line")
+        .attr("stroke", "#999")
+        .attr("stroke-opacity", 0.7)
+        .attr("stroke-width", d => linkWidth(d.flights));
+
+    const node = flightSvg.append("g")
+        .selectAll("circle")
+        .data(nodes)
+        .join("circle")
+        .attr("r", d => nodeRadius(d.degree))
+        .attr("fill", "#4e79a7")
+        .attr("stroke", "#fff")
+        .attr("stroke-width", 1.5)
+        .style("cursor", "grab");
+
+    const labels = flightSvg.append("g")
+        .selectAll("text")
+        .data(nodes)
+        .join("text")
+        .text(d => d.id)
+        .attr("font-size", 12)
+        .attr("dx", 10)
+        .attr("dy", 4)
+        .style("pointer-events", "none");
+
+    const simulation = d3.forceSimulation(nodes)
+        .force("link", d3.forceLink(links)
+            .id(d => d.id)
+            .distance(120))
+        .force("charge", d3.forceManyBody().strength(-350))
+        .force("center", d3.forceCenter(
+            flightWidth / 2,
+            flightHeight / 2
+        ))
+        .force("collide", d3.forceCollide()
+            .radius(d => nodeRadius(d.degree) + 12));
+
+    simulation.on("tick", () => {
+        link
+            .attr("x1", d => d.source.x)
+            .attr("y1", d => d.source.y)
+            .attr("x2", d => d.target.x)
+            .attr("y2", d => d.target.y);
+
+        node
+            .attr("cx", d => d.x)
+            .attr("cy", d => d.y);
+
+        labels
+            .attr("x", d => d.x)
+            .attr("y", d => d.y);
+    });
+
+    function dragStarted(event, d) {
+        if (!event.active) simulation.alphaTarget(0.3).restart();
+        d.fx = d.x;
+        d.fy = d.y;
+    }
+
+    function dragged(event, d) {
+        d.fx = event.x;
+        d.fy = event.y;
+    }
+
+    function dragEnded(event, d) {
+        if (!event.active) simulation.alphaTarget(0);
+        d.fx = null;
+        d.fy = null;
+    }
+
+    node.call(d3.drag()
+        .on("start", dragStarted)
+        .on("drag", dragged)
+        .on("end", dragEnded));
+
+    node.on("mouseover", function(event, d) {
+        link
+            .attr("stroke-opacity", l =>
+                l.source.id === d.id || l.target.id === d.id
+                    ? 1 : 0.08
+            )
+            .attr("stroke", l =>
+                l.source.id === d.id || l.target.id === d.id
+                    ? "#e15759" : "#999"
+            );
+
+        node.attr("opacity", n =>
+            n.id === d.id ||
+            links.some(l =>
+                (l.source.id === d.id && l.target.id === n.id) ||
+                (l.target.id === d.id && l.source.id === n.id)
+            ) ? 1 : 0.2
+        );
+
+        labels.attr("opacity", n =>
+            n.id === d.id ||
+            links.some(l =>
+                (l.source.id === d.id && l.target.id === n.id) ||
+                (l.target.id === d.id && l.source.id === n.id)
+            ) ? 1 : 0.2
+        );
+
+        flightTooltip
+            .style("display", "block")
+            .html(
+                "<strong>" + d.id + "</strong><br>" +
+                "Number of routes: " + d.degree
+            );
+    });
+
+    node.on("mousemove", function(event) {
+        const [x, y] = d3.pointer(event, flightSvg.node());
+
+        flightTooltip
+            .style("left", (x + 15) + "px")
+            .style("top", (y + 15) + "px");
+    });
+
+    node.on("mouseout", function() {
+        link
+            .attr("stroke", "#999")
+            .attr("stroke-opacity", 0.7);
+
+        node.attr("opacity", 1);
+        labels.attr("opacity", 1);
+        flightTooltip.style("display", "none");
+    });
+
+}).catch(error => {
+    d3.select("#flightNetwork")
+        .append("p")
+        .style("color", "red")
+        .text("Error loading flights.csv: " + error.message);
+});
+const mapWidth = 1000;
+const mapHeight = 550;
+
+const mapSvg = d3.select("#populationMap")
+    .append("svg")
+    .attr("viewBox", `0 0 ${mapWidth} ${mapHeight}`)
+    .style("width", "100%")
+    .style("height", "auto")
+    .style("background", "#f7fbff");
+
+const mapTooltip = d3.select("#populationMap")
+    .append("div")
+    .style("position", "fixed")
+    .style("display", "none")
+    .style("background", "white")
+    .style("border", "1px solid #555")
+    .style("padding", "8px")
+    .style("border-radius", "5px")
+    .style("pointer-events", "none")
+    .style("z-index", "1000");
+
+Promise.all([
+    d3.csv("population.csv", d => ({
+        id: d.id.trim().toUpperCase(),
+        country: d.country.trim(),
+        population: +d.population_millions
+    })),
+    d3.json("cities.geojson")
+]).then(([populationData, geoData]) => {
+
+    const features = geoData.type === "FeatureCollection"
+        ? geoData.features
+        : geoData.type === "Feature"
+            ? [geoData]
+            : [];
+
+    if (!features.length) {
+        throw new Error("GeoJSON does not contain country features.");
+    }
+
+    const populationMap = new Map(
+        populationData.map(d => [d.id, d])
+    );
+
+    function getCountryCode(feature) {
+        const p = feature.properties || {};
+        return String(
+            p.ISO_A3 ||
+            p.iso_a3 ||
+            p.ADM0_A3 ||
+            p.adm0_a3 ||
+            p.SOV_A3 ||
+            p.iso3 ||
+            p.id ||
+            ""
+        ).toUpperCase();
+    }
+
+    function getCountryName(feature) {
+        const p = feature.properties || {};
+        return p.ADMIN || p.NAME || p.name || "Unknown country";
+    }
+
+    features.forEach(feature => {
+        feature.populationRecord =
+            populationMap.get(getCountryCode(feature));
+    });
+
+    const values = populationData
+        .filter(d =>
+            Number.isFinite(d.population) && d.population >= 0
+        )
+        .map(d => d.population);
+
+    if (!values.length) {
+        throw new Error("No valid population values found.");
+    }
+
+    const maxPopulation = d3.max(values);
+
+    const colorScale = d3.scaleSequentialSqrt()
+        .domain([0, maxPopulation || 1])
+        .interpolator(d3.interpolateYlOrRd);
+
+    const geoDataForProjection = {
+        type: "FeatureCollection",
+        features: features
+    };
+
+    const projection = d3.geoNaturalEarth1()
+        .fitSize([mapWidth, mapHeight], geoDataForProjection);
+
+    const path = d3.geoPath().projection(projection);
+
+    mapSvg.append("g")
+        .selectAll("path")
+        .data(features)
+        .join("path")
+        .attr("d", path)
+        .attr("fill", d => {
+            const record = d.populationRecord;
+            return record &&
+                Number.isFinite(record.population)
+                    ? colorScale(record.population)
+                    : "#d3d3d3";
+        })
+        .attr("stroke", "#ffffff")
+        .attr("stroke-width", 0.5)
+        .on("mouseover", function(event, d) {
+            d3.select(this)
+                .attr("stroke", "#222")
+                .attr("stroke-width", 1.8)
+                .raise();
+
+            const record = d.populationRecord;
+            const name = record
+                ? record.country
+                : getCountryName(d);
+
+            const population = record &&
+                Number.isFinite(record.population)
+                    ? record.population.toLocaleString() + " million"
+                    : "No data available";
+
+            mapTooltip
+                .style("display", "block")
+                .html(
+                    "<strong>" + name +
+                    "</strong><br>Population: " + population
+                );
+        })
+        .on("mousemove", function(event) {
+            mapTooltip
+                .style("left", (event.clientX + 12) + "px")
+                .style("top", (event.clientY + 12) + "px");
+        })
+        .on("mouseout", function() {
+            d3.select(this)
+                .attr("stroke", "#ffffff")
+                .attr("stroke-width", 0.5);
+
+            mapTooltip.style("display", "none");
+        });
+
+    mapSvg.append("text")
+        .attr("x", mapWidth / 2)
+        .attr("y", 25)
+        .attr("text-anchor", "middle")
+        .attr("font-size", 20)
+        .attr("font-weight", "bold")
+        .text("World Population by Country");
+
+    const legendWidth = 300;
+    const legendHeight = 12;
+    const legendX = (mapWidth - legendWidth) / 2;
+    const legendY = mapHeight - 35;
+
+    const defs = mapSvg.append("defs");
+
+    const gradient = defs.append("linearGradient")
+        .attr("id", "populationGradient");
+
+    gradient.selectAll("stop")
+        .data(d3.range(0, 1.01, 0.1))
+        .join("stop")
+        .attr("offset", d => (d * 100) + "%")
+        .attr("stop-color", d => colorScale(d * maxPopulation));
+
+    mapSvg.append("rect")
+        .attr("x", legendX)
+        .attr("y", legendY)
+        .attr("width", legendWidth)
+        .attr("height", legendHeight)
+        .attr("fill", "url(#populationGradient)")
+        .attr("stroke", "#777");
+
+    mapSvg.append("text")
+        .attr("x", legendX)
+        .attr("y", legendY - 7)
+        .attr("font-size", 11)
+        .text("0 million");
+
+    mapSvg.append("text")
+        .attr("x", legendX + legendWidth)
+        .attr("y", legendY - 7)
+        .attr("text-anchor", "end")
+        .attr("font-size", 11)
+        .text(maxPopulation.toLocaleString() + " million");
+
+    mapSvg.append("text")
+        .attr("x", legendX + legendWidth / 2)
+        .attr("y", legendY + 27)
+        .attr("text-anchor", "middle")
+        .attr("font-size", 12)
+        .text("Population (millions)");
+
+    mapSvg.append("rect")
+        .attr("x", legendX)
+        .attr("y", legendY + 38)
+        .attr("width", 13)
+        .attr("height", 13)
+        .attr("fill", "#d3d3d3")
+        .attr("stroke", "#999");
+
+    mapSvg.append("text")
+        .attr("x", legendX + 19)
+        .attr("y", legendY + 49)
+        .attr("font-size", 11)
+        .text("No population data");
+
+}).catch(error => {
+    d3.select("#populationMap")
+        .append("p")
+        .style("color", "red")
+        .text("Could not load the map or population data: " +
+              error.message);
+});
+
+const cityMapWidth = 1000;
+const cityMapHeight = 600;
+
+const cityMapSvg = d3.select("#pakistanMap")
+    .append("svg")
+    .attr("viewBox", `0 0 ${cityMapWidth} ${cityMapHeight}`)
+    .style("width", "100%")
+    .style("height", "auto")
+    .style("background", "#eaf5fb");
+
+const cityTooltip = d3.select("#pakistanMap")
+    .append("div")
+    .style("position", "fixed")
+    .style("display", "none")
+    .style("background", "white")
+    .style("border", "1px solid #555")
+    .style("padding", "8px")
+    .style("border-radius", "5px")
+    .style("pointer-events", "none")
+    .style("z-index", "1000");
+
+Promise.all([
+    d3.csv("pakistan_cities.csv", d => ({
+        name: d.name.trim(),
+        lat: +d.lat,
+        lon: +d.lon,
+        pop: +d.pop
+    })),
+    d3.json("cities.geojson")
+]).then(([cities, geoData]) => {
+
+    cities = cities.filter(d =>
+        d.name &&
+        Number.isFinite(d.lat) &&
+        Number.isFinite(d.lon) &&
+        Number.isFinite(d.pop) &&
+        d.pop >= 0
+    );
+
+    const features = geoData.type === "FeatureCollection"
+        ? geoData.features
+        : geoData.type === "Feature"
+            ? [geoData]
+            : [];
+
+    if (!features.length) {
+        throw new Error(
+            "cities.geojson must contain geographic features."
+        );
+    }
+
+    const pakistanFeature = {
+        type: "FeatureCollection",
+        features: features
+    };
+
+    const projection = d3.geoMercator()
+        .center([69.3, 30.5])
+        .scale(1800)
+        .translate([
+            cityMapWidth / 2,
+            cityMapHeight / 2
+        ]);
+
+    const path = d3.geoPath()
+        .projection(projection);
+
+    cityMapSvg.append("g")
+        .selectAll("path")
+        .data(features)
+        .join("path")
+        .attr("d", path)
+        .attr("fill", "#d8e6ce")
+        .attr("stroke", "#81947a")
+        .attr("stroke-width", 0.8);
+
+    const maxPopulation = d3.max(cities, d => d.pop) || 1;
+
+    const radiusScale = d3.scaleSqrt()
+        .domain([0, maxPopulation])
+        .range([3, 22]);
+
+    cityMapSvg.append("text")
+        .attr("x", cityMapWidth / 2)
+        .attr("y", 30)
+        .attr("text-anchor", "middle")
+        .attr("font-size", 22)
+        .attr("font-weight", "bold")
+        .text("Population of Pakistani Cities");
+
+    const cityPoints = cities.map(d => {
+        const coordinates = projection([d.lon, d.lat]);
+
+        return {
+            ...d,
+            x: coordinates[0],
+            y: coordinates[1]
+        };
+    });
+
+    const cityGroups = cityMapSvg.append("g")
+        .selectAll("g")
+        .data(cityPoints)
+        .join("g")
+        .attr("transform", d =>
+            `translate(${d.x},${d.y})`
+        )
+        .style("cursor", "pointer");
+
+    cityGroups.append("circle")
+        .attr("r", d => radiusScale(d.pop))
+        .attr("fill", "#e15759")
+        .attr("fill-opacity", 0.55)
+        .attr("stroke", "#a52a2a")
+        .attr("stroke-width", 1)
+        .on("mouseover", function(event, d) {
+            d3.select(this)
+                .attr("fill-opacity", 0.9)
+                .attr("stroke", "#222")
+                .attr("stroke-width", 2);
+
+            cityTooltip
+                .style("display", "block")
+                .html(
+                    "<strong>" + d.name +
+                    "</strong><br>Population: " +
+                    d.pop.toLocaleString()
+                );
+        })
+        .on("mousemove", function(event) {
+            cityTooltip
+                .style("left", (event.clientX + 12) + "px")
+                .style("top", (event.clientY + 12) + "px");
+        })
+        .on("mouseout", function() {
+            d3.select(this)
+                .attr("fill-opacity", 0.55)
+                .attr("stroke", "#a52a2a")
+                .attr("stroke-width", 1);
+
+            cityTooltip.style("display", "none");
+        });
+
+    cityGroups.filter(d => d.pop > 1000000)
+        .append("text")
+        .text(d => d.name)
+        .attr("x", 8)
+        .attr("y", -8)
+        .attr("font-size", 11)
+        .attr("font-weight", "bold")
+        .attr("fill", "#222")
+        .style("pointer-events", "none");
+
+    const legendX = 35;
+    const legendY = cityMapHeight - 95;
+
+    cityMapSvg.append("text")
+        .attr("x", legendX)
+        .attr("y", legendY - 15)
+        .attr("font-size", 13)
+        .attr("font-weight", "bold")
+        .text("Population");
+
+    const legendValues = [
+        maxPopulation * 0.1,
+        maxPopulation * 0.4,
+        maxPopulation
+    ];
+
+    cityMapSvg.append("g")
+        .selectAll("circle")
+        .data(legendValues)
+        .join("circle")
+        .attr("cx", (d, i) => legendX + 25 + i * 90)
+        .attr("cy", legendY + 15)
+        .attr("r", d => radiusScale(d))
+        .attr("fill", "#e15759")
+        .attr("fill-opacity", 0.55)
+        .attr("stroke", "#a52a2a");
+
+    cityMapSvg.append("g")
+        .selectAll("text")
+        .data(legendValues)
+        .join("text")
+        .attr("x", (d, i) => legendX + 25 + i * 90)
+        .attr("y", legendY + 48)
+        .attr("text-anchor", "middle")
+        .attr("font-size", 10)
+        .text(d => d3.format(".2s")(d));
+
+}).catch(error => {
+    d3.select("#pakistanMap")
+        .append("p")
+        .style("color", "red")
+        .text("Could not load Task 5 files: " + error.message);
+});
+
+const combinedWidth = 1000;
+const combinedHeight = 650;
+
+const combinedSvg = d3.select("#combinedMap")
+    .append("svg")
+    .attr("viewBox", `0 0 ${combinedWidth} ${combinedHeight}`)
+    .style("width", "100%")
+    .style("height", "auto")
+    .style("background", "#eef5f8");
+
+const combinedTooltip = d3.select("#combinedMap")
+    .append("div")
+    .style("position", "fixed")
+    .style("display", "none")
+    .style("background", "white")
+    .style("border", "1px solid #555")
+    .style("padding", "8px")
+    .style("border-radius", "5px")
+    .style("pointer-events", "none")
+    .style("z-index", "1000");
+
+Promise.all([
+    d3.csv("pakistan_cities.csv", d => ({
+        name: d.name.trim(),
+        lat: +d.lat,
+        lon: +d.lon,
+        pop: +d.pop
+    })),
+    d3.csv("flights.csv", d => ({
+        source: d.source.trim(),
+        target: d.target.trim(),
+        flights: +d.flights
+    }))
+]).then(([cities, flights]) => {
+
+    cities = cities.filter(d =>
+        d.name &&
+        Number.isFinite(d.lat) &&
+        Number.isFinite(d.lon) &&
+        Number.isFinite(d.pop) &&
+        d.pop >= 0
+    );
+
+    flights = flights.filter(d =>
+        d.source &&
+        d.target &&
+        Number.isFinite(d.flights) &&
+        d.flights >= 0
+    );
+
+    const cityByName = new Map(cities.map(d => [d.name, d]));
+
+    // Match each flight route with its source and target cities.
+    const routes = flights.filter(d =>
+        cityByName.has(d.source) &&
+        cityByName.has(d.target) &&
+        d.source !== d.target
+    ).map(d => ({
+        ...d,
+        sourceCity: cityByName.get(d.source),
+        targetCity: cityByName.get(d.target)
+    }));
+
+    // Count the routes connected to each city.
+    cities.forEach(city => {
+        city.degree = routes.filter(route =>
+            route.source === city.name ||
+            route.target === city.name
+        ).length;
+
+        city.isHub = city.degree >= 4;
+    });
+
+    // Convert longitude and latitude into map positions.
+    const projection = d3.geoMercator()
+        .center([69.3, 30.5])
+        .scale(1800)
+        .translate([
+            combinedWidth / 2,
+            combinedHeight / 2
+        ]);
+
+    cities.forEach(city => {
+        const point = projection([city.lon, city.lat]);
+        city.x = point[0];
+        city.y = point[1];
+    });
+
+    // Circle area represents population.
+    const maxPopulation = d3.max(cities, d => d.pop) || 1;
+
+    const radiusScale = d3.scaleSqrt()
+        .domain([0, maxPopulation])
+        .range([4, 22]);
+
+    // Line width represents weekly flights.
+    const maxFlights = d3.max(routes, d => d.flights) || 1;
+
+    const widthScale = d3.scaleLinear()
+        .domain([0, maxFlights])
+        .range([1, 7]);
+
+    // Draw routes first so the cities appear on top.
+    const routeLines = combinedSvg.append("g")
+        .selectAll("line")
+        .data(routes)
+        .join("line")
+        .attr("x1", d => d.sourceCity.x)
+        .attr("y1", d => d.sourceCity.y)
+        .attr("x2", d => d.targetCity.x)
+        .attr("y2", d => d.targetCity.y)
+        .attr("stroke", "#6b8293")
+        .attr("stroke-width", d => widthScale(d.flights))
+        .attr("stroke-opacity", 0.65);
+
+    // Add the map title.
+    combinedSvg.append("text")
+        .attr("x", combinedWidth / 2)
+        .attr("y", 30)
+        .attr("text-anchor", "middle")
+        .attr("font-size", 22)
+        .attr("font-weight", "bold")
+        .text("Pakistan Cities and Flight Routes");
+
+    // Draw cities after routes.
+    const cityGroups = combinedSvg.append("g")
+        .selectAll("g")
+        .data(cities)
+        .join("g")
+        .attr("transform", d => `translate(${d.x},${d.y})`)
+        .style("cursor", "pointer");
+
+    cityGroups.append("circle")
+        .attr("r", d => radiusScale(d.pop))
+        .attr("fill", d => d.isHub ? "#d62728" : "#2878b5")
+        .attr("fill-opacity", 0.8)
+        .attr("stroke", "#222")
+        .attr("stroke-width", 1.2);
+
+    cityGroups.append("text")
+        .text(d => d.name)
+        .attr("x", 8)
+        .attr("y", -8)
+        .attr("font-size", 11)
+        .attr("font-weight", "bold")
+        .attr("fill", "#222")
+        .style("pointer-events", "none");
+
+    // Highlight connected routes when a city is hovered over.
+    cityGroups
+        .on("mouseover", function(event, city) {
+            routeLines
+                .attr("stroke-opacity", d =>
+                    d.source === city.name ||
+                    d.target === city.name ? 1 : 0.08
+                )
+                .attr("stroke", d =>
+                    d.source === city.name ||
+                    d.target === city.name ? "#f28e2b" : "#6b8293"
+                );
+
+            cityGroups.select("circle")
+                .attr("fill-opacity", 0.25);
+
+            d3.select(this)
+                .select("circle")
+                .attr("fill-opacity", 1)
+                .attr("stroke", "#111")
+                .attr("stroke-width", 3);
+
+            combinedTooltip
+                .style("display", "block")
+                .html(
+                    "<strong>" + city.name + "</strong><br>" +
+                    "Population: " + city.pop.toLocaleString() + "<br>" +
+                    "Connected routes: " + city.degree + "<br>" +
+                    "Hub: " + (city.isHub ? "Yes" : "No")
+                );
+        })
+        .on("mousemove", function(event) {
+            combinedTooltip
+                .style("left", (event.clientX + 12) + "px")
+                .style("top", (event.clientY + 12) + "px");
+        })
+        .on("mouseout", function() {
+            routeLines
+                .attr("stroke-opacity", 0.65)
+                .attr("stroke", "#6b8293");
+
+            cityGroups.select("circle")
+                .attr("fill-opacity", 0.8)
+                .attr("stroke", "#222")
+                .attr("stroke-width", 1.2);
+
+            combinedTooltip.style("display", "none");
+        });
+
+    // Legend for city color.
+    const legend = combinedSvg.append("g")
+        .attr("transform", "translate(25, 510)");
+
+    legend.append("text")
+        .attr("font-size", 14)
+        .attr("font-weight", "bold")
+        .text("Legend");
+
+    legend.append("circle")
+        .attr("cx", 10)
+        .attr("cy", 25)
+        .attr("r", 7)
+        .attr("fill", "#d62728");
+
+    legend.append("text")
+        .attr("x", 25)
+        .attr("y", 29)
+        .attr("font-size", 12)
+        .text("Hub: 4 or more routes");
+
+    legend.append("circle")
+        .attr("cx", 10)
+        .attr("cy", 50)
+        .attr("r", 7)
+        .attr("fill", "#2878b5");
+
+    legend.append("text")
+        .attr("x", 25)
+        .attr("y", 54)
+        .attr("font-size", 12)
+        .text("Non-hub: fewer than 4 routes");
+
+    legend.append("circle")
+        .attr("cx", 10)
+        .attr("cy", 78)
+        .attr("r", 9)
+        .attr("fill", "none")
+        .attr("stroke", "#444");
+
+    legend.append("text")
+        .attr("x", 25)
+        .attr("y", 82)
+        .attr("font-size", 12)
+        .text("Circle size = population");
+
+    legend.append("line")
+        .attr("x1", 0)
+        .attr("x2", 30)
+        .attr("y1", 105)
+        .attr("y2", 105)
+        .attr("stroke", "#6b8293")
+        .attr("stroke-width", 5);
+
+    legend.append("text")
+        .attr("x", 40)
+        .attr("y", 109)
+        .attr("font-size", 12)
+        .text("Line width = weekly flights");
+
+    legend.append("text")
+        .attr("x", 0)
+        .attr("y", 135)
+        .attr("font-size", 12)
+        .text("Position = geographic location");
+
+}).catch(error => {
+    d3.select("#combinedMap")
+        .append("p")
+        .style("color", "red")
+        .text("Could not load Task 6 data: " + error.message);
+});
+
+</script>
+
+</body>
+</html>

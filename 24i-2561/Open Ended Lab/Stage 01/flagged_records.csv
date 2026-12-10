@@ -1,0 +1,130 @@
+dataset,kind,issue,action,record
+energy,ERROR,negative energy supplied,sign removed (absolute value),F40 2025-03
+energy,ERROR,negative energy supplied,sign removed (absolute value),F36 2025-03
+energy,ERROR,billed energy larger than supplied energy,swapped the two values,F07 2025-03
+energy,ERROR,billed energy larger than supplied energy,swapped the two values,F07 2025-07
+energy,ERROR,billed energy larger than supplied energy,swapped the two values,F26 2025-08
+energy,ERROR,billed energy larger than supplied energy,swapped the two values,F14 2025-03
+energy,ERROR,billed energy larger than supplied energy,swapped the two values,F37 2025-03
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F13 2025-09
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F26 2025-01
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F15 2025-01
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F06 2025-09
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F19 2025-12
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F33 2025-08
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F31 2025-02
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F40 2025-02
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F01 2025-08
+energy,ERROR,missing value in energy record,estimated from feeder median ratio,F31 2025-06
+energy,WARNING,identical supplied value repeated 3+ months (copied or hand-entered?),"kept, loss figures for this feeder are low-confidence",F22 2025-12
+energy,WARNING,identical supplied value repeated 3+ months (copied or hand-entered?),"kept, loss figures for this feeder are low-confidence",F22 2025-06
+energy,WARNING,identical supplied value repeated 3+ months (copied or hand-entered?),"kept, loss figures for this feeder are low-confidence",F22 2025-08
+energy,WARNING,identical supplied value repeated 3+ months (copied or hand-entered?),"kept, loss figures for this feeder are low-confidence",F22 2025-05
+energy,WARNING,identical supplied value repeated 3+ months (copied or hand-entered?),"kept, loss figures for this feeder are low-confidence",F22 2025-10
+energy,WARNING,identical supplied value repeated 3+ months (copied or hand-entered?),"kept, loss figures for this feeder are low-confidence",F22 2025-07
+energy,WARNING,identical supplied value repeated 3+ months (copied or hand-entered?),"kept, loss figures for this feeder are low-confidence",F22 2025-09
+energy,WARNING,identical supplied value repeated 3+ months (copied or hand-entered?),"kept, loss figures for this feeder are low-confidence",F22 2025-11
+energy,WARNING,identical supplied value repeated 3+ months (copied or hand-entered?),"kept, loss figures for this feeder are low-confidence",F22 2025-04
+energy,WARNING,partial month after meter replacement,"kept (genuine or unverified, not an obvious typing error)",F15 2025-05
+energy,WARNING,major consumer plant closed for maintenance,"kept (genuine or unverified, not an obvious typing error)",F13 2025-08
+energy,WARNING,"grid meter reads higher than usual, not checked","kept (genuine or unverified, not an obvious typing error)",F31 2025-10
+energy,WARNING,readings entered by hand (meter reader could not access),"kept (genuine or unverified, not an obvious typing error)",F22 2025-08
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F34 2025-07
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F19 2025-07
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F04 2025-07
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F12 2025-07
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F33 2025-06
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F13 2025-06
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F39 2025-06
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F15 2025-07
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F27 2025-07
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F19 2025-06
+energy,WARNING,peak load > 1.4 x the feeder's median peak,"kept, check for a partial-month meter effect",F06 2025-07
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F16 2025-06
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F20 2025-07
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F40 2025-07
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F34 2025-07
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F16 2025-07
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F01 2025-06
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F39 2025-06
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F15 2025-07
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F35 2025-08
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F27 2025-07
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F01 2025-07
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F35 2025-06
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F20 2025-06
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F16 2025-08
+energy,WARNING,peak load above transformer capacity (loading > 100%),"kept, real overload evidence",F35 2025-07
+energy,WARNING,monthly loss more than 10 points from the feeder's median loss,kept for review,F38 2025-10
+energy,WARNING,monthly loss more than 10 points from the feeder's median loss,kept for review,F33 2025-10
+energy,WARNING,monthly loss more than 10 points from the feeder's median loss,kept for review,F39 2025-11
+energy,WARNING,monthly loss more than 10 points from the feeder's median loss,kept for review,F14 2025-03
+energy,WARNING,monthly loss more than 10 points from the feeder's median loss,kept for review,F35 2025-12
+energy,WARNING,monthly loss more than 10 points from the feeder's median loss,kept for review,F37 2025-11
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F24 2025-02 Domestic
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F12 2025-02 Commercial
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F17 2025-06 Commercial
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F33 2025-02 Domestic
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F35 2025-05 Domestic
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F31 2025-03 Agricultural
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F38 2025-04 Domestic
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F34 2025-07 Domestic
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F39 2025-05 Domestic
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F04 2025-06 Domestic
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F38 2025-02 Domestic
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F16 2025-06 Domestic
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F08 2025-10 Commercial
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F04 2025-04 Commercial
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F03 2025-01 Commercial
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F40 2025-08 Agricultural
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F32 2025-01 Agricultural
+billing,ERROR,amount paid missing,"kept as missing, excluded from collection ratios",F40 2025-07 Domestic
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00008
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00318
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00534
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00539
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00605
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00649
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00673
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00848
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00868
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00902
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT00951
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01067
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01093
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01264
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01275
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01305
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01313
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01326
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01530
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01541
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01573
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01644
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01652
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01756
+outages,ERROR,restoration time earlier than start time,swapped start and restoration,OUT01799
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT00025
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT00128
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT00266
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT00430
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT00439
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT00476
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT00500
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT00999
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01151
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01178
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01227
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01266
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01286
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01302
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01320
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01371
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01724
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01790
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01800
+outages,ERROR,restoration time missing,duration estimated as median for the same cause,OUT01813
+outages,WARNING,outage of 12 hours or more,"kept, genuine long outage",OUT00368
+outages,WARNING,outage of 12 hours or more,"kept, genuine long outage",OUT01796
+field_notes,WARNING,field staff report theft evidence,kept as supporting evidence for losses,F04 | Illegal hook connections seen near market area.
+field_notes,WARNING,field staff report theft evidence,kept as supporting evidence for losses,F25 | Several meters found damaged or bypassed.

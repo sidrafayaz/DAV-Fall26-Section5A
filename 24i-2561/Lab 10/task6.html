@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly and Weekly Pollution Heatmap</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .cell {
+            stroke: white;
+            stroke-width: 2px;
+        }
+
+        .axis text {
+            font-size: 12px;
+        }
+
+        .legend text {
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Average City PM2.5 by Month and Day of Week</h2>
+<p>Dark colours represent higher pollution levels.</p>
+
+<svg id="chart" width="900" height="650"></svg>
+
+<script>
+
+const margin = {top: 50, right: 180, bottom: 80, left: 100};
+const width = 900 - margin.left - margin.right;
+const height = 650 - margin.top - margin.bottom;
+
+const svg = d3.select("#chart")
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+const months = [
+    "January", "February", "March", "April",
+    "May", "June", "July", "August",
+    "September", "October", "November", "December"
+];
+
+const weekdays = [
+    "Monday", "Tuesday", "Wednesday",
+    "Thursday", "Friday", "Saturday", "Sunday"
+];
+
+d3.csv("air_quality_2025.csv").then(data => {
+
+    data.forEach(d => {
+        d.date = new Date(d.date);
+        d.pm25_city = +d.pm25_city;
+    });
+
+    data = data.filter(d =>
+        !isNaN(d.date) && Number.isFinite(d.pm25_city)
+    );
+
+    // Calculate month and weekday for each day
+    data.forEach(d => {
+        d.month = d.date.getMonth();
+        d.weekday = (d.date.getDay() + 6) % 7;
+    });
+
+    // Calculate average PM2.5 for each month and weekday
+    const averages = d3.rollup(
+        data,
+        v => d3.mean(v, d => d.pm25_city),
+        d => d.month,
+        d => d.weekday
+    );
+
+    const cells = [];
+
+    for (let m = 0; m < 12; m++) {
+        for (let w = 0; w < 7; w++) {
+
+            let value = averages.get(m)?.get(w);
+
+            cells.push({
+                month: m,
+                weekday: w,
+                value: value
+            });
+        }
+    }
+
+    const x = d3.scaleBand()
+        .domain(weekdays)
+        .range([0, width])
+        .padding(0.05);
+
+    const y = d3.scaleBand()
+        .domain(months)
+        .range([0, height])
+        .padding(0.05);
+
+    const values = cells
+        .filter(d => d.value !== undefined)
+        .map(d => d.value);
+
+    const color = d3.scaleSequential()
+        .domain([d3.min(values), d3.max(values)])
+        .interpolator(d3.interpolateYlOrRd);
+
+    // Draw heatmap cells
+    svg.selectAll(".cell")
+        .data(cells)
+        .enter()
+        .append("rect")
+        .attr("class", "cell")
+        .attr("x", d => x(weekdays[d.weekday]))
+        .attr("y", d => y(months[d.month]))
+        .attr("width", x.bandwidth())
+        .attr("height", y.bandwidth())
+        .attr("fill", d =>
+            d.value === undefined ? "#eeeeee" : color(d.value)
+        );
+
+    // Add average values inside cells
+    svg.selectAll(".value")
+        .data(cells)
+        .enter()
+        .append("text")
+        .attr("x", d => x(weekdays[d.weekday]) + x.bandwidth() / 2)
+        .attr("y", d => y(months[d.month]) + y.bandwidth() / 2)
+        .attr("text-anchor", "middle")
+        .attr("dominant-baseline", "middle")
+        .style("font-size", "11px")
+        .text(d =>
+            d.value === undefined ? "" : d.value.toFixed(1)
+        );
+
+    // X-axis: weekdays
+    svg.append("g")
+        .attr("transform", `translate(0,${height})`)
+        .call(d3.axisBottom(x));
+
+    // Y-axis: months
+    svg.append("g")
+        .call(d3.axisLeft(y));
+
+    // Colour legend
+    const legendWidth = 150;
+    const legendHeight = 12;
+
+    const defs = svg.append("defs");
+
+    const gradient = defs.append("linearGradient")
+        .attr("id", "color-gradient");
+
+    gradient.selectAll("stop")
+        .data(d3.range(0, 1.01, 0.1))
+        .enter()
+        .append("stop")
+        .attr("offset", d => (d * 100) + "%")
+        .attr("stop-color", d =>
+            color(
+                d3.min(values) +
+                d * (d3.max(values) - d3.min(values))
+            )
+        );
+
+    svg.append("rect")
+        .attr("x", width + 25)
+        .attr("y", 20)
+        .attr("width", legendWidth)
+        .attr("height", legendHeight)
+        .style("fill", "url(#color-gradient)");
+
+    svg.append("text")
+        .attr("x", width + 25)
+        .attr("y", 12)
+        .style("font-size", "12px")
+        .text("Average PM2.5");
+
+    const legendScale = d3.scaleLinear()
+        .domain([d3.min(values), d3.max(values)])
+        .range([0, legendWidth]);
+
+    svg.append("g")
+        .attr("transform", `translate(${width + 25},32)`)
+        .call(
+            d3.axisBottom(legendScale)
+                .ticks(5)
+        );
+
+});
+
+</script>
+</body>
+</html>

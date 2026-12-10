@@ -1,0 +1,24 @@
+dataset,issue,action,rows_affected,reason
+register,capacity given in mixed units (kVA and MVA),converted everything to kVA,6,
+energy,feeder name spelled differently / renamed,mapped to feeder_id from register,45,"case, spaces, hyphens, Fdr, missing 'Feeder', and Court Road->Heritage, Valley->New Valley"
+energy,exact duplicate rows,"dropped the repeats, kept first",12,"same feeder, month and values twice"
+energy,energy in MWh instead of kWh,multiplied by 1000,35,mixed units
+energy,peak load in MW instead of kW,multiplied by 1000,18,mixed units
+energy,negative energy supplied,took the absolute value,2,"size is normal for the feeder, only the sign is wrong"
+energy,billed energy > supplied energy,swapped supplied and billed,5,cannot bill energy that was never supplied; swapping gives a normal loss for that feeder
+energy,energy supplied missing,"estimated = billed / feeder's median billed-to-supplied ratio, marked supplied_estimated",5,keeps the month in the trend; estimate is flagged
+energy,energy billed missing,"estimated = supplied x feeder's median billed-to-supplied ratio, marked billed_estimated",1,keeps the month; estimate is flagged
+energy,peak load missing,"estimated = feeder's median peak-to-supply ratio x supplied, marked peak_estimated",4,keeps loading figures; estimate is flagged
+energy,check: one row per feeder per month,no change needed,0,
+billing,feeder name spelled differently / renamed,mapped to feeder_id from register,109,"case, spaces, hyphens, Fdr, missing 'Feeder', and Court Road->Heritage, Valley->New Valley"
+billing,exact duplicate rows,"dropped the repeats, kept first",25,"same feeder, month, tariff and amounts twice"
+billing,"tariff category spelled differently (Dom., Ind., case)",standardised to 4 categories,20,
+billing,amount paid missing,left empty and excluded from payment ratios (not guessed),18,a made-up payment would hide real non-payment
+billing,check: paid more than billed,no change needed,0,
+outages,feeder name spelled differently / renamed,mapped to feeder_id from register,146,"case, spaces, hyphens, Fdr, missing 'Feeder', and Court Road->Heritage, Valley->New Valley"
+outages,exact duplicate rows (same outage_id),"dropped the repeats, kept first",60,same outage logged twice
+outages,dates written as dd/mm/yyyy in some rows,parsed both formats into real datetimes,364,
+outages,cause spelled with different case/spaces,standardised to 6 causes,101,
+outages,restoration before start,swapped the two times,25,"gaps are small (under 4 h), so it is a data-entry swap"
+outages,restoration time missing,"duration = median duration of the same cause, marked duration_estimated",20,keeps the outage counted; estimate is flagged
+cross-check,billing and outage feeder names all match the register,no change needed,0,

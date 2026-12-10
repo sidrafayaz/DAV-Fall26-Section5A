@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 2 - City PM2.5 Line Chart</title>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263746;
+        }
+
+        .counts {
+            text-align: center;
+            font-size: 17px;
+            margin-bottom: 25px;
+            color: #34495e;
+        }
+
+        .chart {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        svg {
+            display: block;
+            margin: auto;
+        }
+
+        .axis path,
+        .axis line {
+            stroke: #777;
+        }
+
+        .axis text {
+            font-size: 12px;
+        }
+
+        .line {
+            fill: none;
+            stroke: steelblue;
+            stroke-width: 2;
+        }
+
+        .reference {
+            stroke-dasharray: 7 5;
+            stroke-width: 2;
+        }
+
+        .peak-label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .legend {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .observation {
+            background: #eef4f8;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Daily City PM2.5 Levels - 2025</h1>
+
+    <div class="counts">
+        <span style="color:red">
+            Days above 15 µg/m³:
+            <b id="count15">Loading...</b>
+        </span>
+
+        &nbsp; | &nbsp;
+
+        <span style="color:orange">
+            Days above 75 µg/m³:
+            <b id="count75">Loading...</b>
+        </span>
+    </div>
+
+    <div class="chart">
+        <svg id="chart" width="1000" height="550"></svg>
+    </div>
+
+    <div class="legend">
+        <span style="color:steelblue">━ Daily PM2.5</span>
+        &nbsp;&nbsp;
+        <span style="color:red">- - 15 µg/m³</span>
+        &nbsp;&nbsp;
+        <span style="color:orange">- - 75 µg/m³</span>
+    </div>
+
+    <div class="observation">
+        <h3>Observation</h3>
+        <p id="observation">Loading...</p>
+    </div>
+
+    <p id="error" style="color:red;text-align:center"></p>
+
+</div>
+
+<script>
+
+    // Load CSV file
+    d3.csv("air_quality_2025.csv").then(function(data) {
+
+        // Parse dates and PM2.5 values
+        let parseDate = d3.timeParse("%Y-%m-%d");
+
+        data.forEach(function(d) {
+            d.date = parseDate(d.date);
+            d.pm25_city = +d.pm25_city;
+        });
+
+        // Remove invalid values
+        data = data.filter(function(d) {
+            return d.date !== null &&
+                   Number.isFinite(d.pm25_city);
+        });
+
+        // Sort data by date
+        data.sort(function(a, b) {
+            return a.date - b.date;
+        });
+
+        // Count days above WHO guidelines
+        let count15 = data.filter(function(d) {
+            return d.pm25_city > 15;
+        }).length;
+
+        let count75 = data.filter(function(d) {
+            return d.pm25_city > 75;
+        }).length;
+
+        // Display counts
+        d3.select("#count15").text(count15);
+        d3.select("#count75").text(count75);
+
+        // Find two highest days
+        let highestDays = data.slice().sort(function(a, b) {
+            return b.pm25_city - a.pm25_city;
+        }).slice(0, 2);
+
+        // SVG dimensions
+        let svg = d3.select("#chart");
+
+        let width = 1000;
+        let height = 550;
+
+        let margin = {
+            top: 40,
+            right: 100,
+            bottom: 70,
+            left: 80
+        };
+
+        let chartWidth = width - margin.left - margin.right;
+        let chartHeight = height - margin.top - margin.bottom;
+
+        let g = svg.append("g")
+            .attr("transform",
+                "translate(" + margin.left + "," + margin.top + ")");
+
+        // X scale
+        let x = d3.scaleTime()
+            .domain(d3.extent(data, function(d) {
+                return d.date;
+            }))
+            .range([0, chartWidth]);
+
+        // Y scale
+        let y = d3.scaleLinear()
+            .domain([0, d3.max(data, function(d) {
+                return d.pm25_city;
+            }) + 40])
+            .nice()
+            .range([chartHeight, 0]);
+
+        // Draw X axis
+        g.append("g")
+            .attr("class", "axis")
+            .attr("transform",
+                "translate(0," + chartHeight + ")")
+            .call(d3.axisBottom(x)
+                .ticks(d3.timeMonth.every(1))
+                .tickFormat(d3.timeFormat("%b")));
+
+        // Draw Y axis
+        g.append("g")
+            .attr("class", "axis")
+            .call(d3.axisLeft(y));
+
+        // X axis label
+        g.append("text")
+            .attr("x", chartWidth / 2)
+            .attr("y", chartHeight + 50)
+            .attr("text-anchor", "middle")
+            .style("font-size", "15px")
+            .text("Date (2025)");
+
+        // Y axis label
+        g.append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -chartHeight / 2)
+            .attr("y", -55)
+            .attr("text-anchor", "middle")
+            .style("font-size", "15px")
+            .text("PM2.5 (µg/m³)");
+
+        // Reference line at 15
+        g.append("line")
+            .attr("x1", 0)
+            .attr("x2", chartWidth)
+            .attr("y1", y(15))
+            .attr("y2", y(15))
+            .attr("class", "reference")
+            .attr("stroke", "red");
+
+        // Label for 15
+        g.append("text")
+            .attr("x", chartWidth + 8)
+            .attr("y", y(15) - 5)
+            .attr("fill", "red")
+            .style("font-size", "13px")
+            .text("15 µg/m³");
+
+        // Reference line at 75
+        g.append("line")
+            .attr("x1", 0)
+            .attr("x2", chartWidth)
+            .attr("y1", y(75))
+            .attr("y2", y(75))
+            .attr("class", "reference")
+            .attr("stroke", "orange");
+
+        // Label for 75
+        g.append("text")
+            .attr("x", chartWidth + 8)
+            .attr("y", y(75) - 5)
+            .attr("fill", "orange")
+            .style("font-size", "13px")
+            .text("75 µg/m³");
+
+        // Draw daily PM2.5 line
+        let line = d3.line()
+            .x(function(d) {
+                return x(d.date);
+            })
+            .y(function(d) {
+                return y(d.pm25_city);
+            });
+
+        g.append("path")
+            .datum(data)
+            .attr("class", "line")
+            .attr("d", line);
+
+        // Mark the two highest days
+        g.selectAll(".peak")
+            .data(highestDays)
+            .enter()
+            .append("circle")
+            .attr("cx", function(d) {
+                return x(d.date);
+            })
+            .attr("cy", function(d) {
+                return y(d.pm25_city);
+            })
+            .attr("r", 6)
+            .attr("fill", "darkred")
+            .attr("stroke", "white")
+            .attr("stroke-width", 2);
+
+        // Label the highest days
+        g.selectAll(".peak-label")
+            .data(highestDays)
+            .enter()
+            .append("text")
+            .attr("class", "peak-label")
+            .attr("x", function(d) {
+                return x(d.date) - 8;
+            })
+            .attr("y", function(d, i) {
+                return y(d.pm25_city) - 12;
+            })
+            .attr("text-anchor", "end")
+            .attr("fill", "darkred")
+            .text(function(d) {
+                return d3.timeFormat("%d %b")(d.date) +
+                    " : " + d.pm25_city + " µg/m³";
+            });
+
+        // Display observation
+        d3.select("#observation").text(
+            "City PM2.5 levels changed considerably throughout 2025. " +
+            count15 + " days were above 15 µg/m³ and " +
+            count75 + " days were above 75 µg/m³. " +
+            "The highest reading was " +
+            highestDays[0].pm25_city + " µg/m³ on " +
+            d3.timeFormat("%d %B %Y")(highestDays[0].date) +
+            ", followed by " +
+            highestDays[1].pm25_city + " µg/m³ on " +
+            d3.timeFormat("%d %B %Y")(highestDays[1].date) + "."
+        );
+
+    }).catch(function(error) {
+
+        d3.select("#error").text(
+            "Error loading CSV: " + error.message
+        );
+
+        console.log(error);
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+strategy,feeders_helped,options,cost_m,benefit_low_m_per_year,benefit_high_m_per_year,payback_years_low_effect,payback_years_high_effect,money_only_payback_years_low,outage_hours_avoided_low,outage_hours_avoided_high,consumer_hours_avoided_high,top10_priority_feeders_helped,regions_helped,consumers_covered
+A Balanced (recommended),9,10,98.0,68.67699492424111,117.08819355824444,1.4269698333205414,0.8369759326011875,0.9959695791939027,41.35875,64.33583333333333,147411.93833333332,7,4,16917
+B Finance-first,11,12,100.0,107.6603717711698,183.98062009385433,0.9288468761054273,0.543535509060611,0.9288468761054273,0.0,0.0,0.0,4,4,22016
+C Community-spread,33,33,99.0,53.23449779700341,133.08624449250848,1.8596963265721418,0.7438785306288568,1.8596963265721418,0.0,0.0,0.0,9,4,57198

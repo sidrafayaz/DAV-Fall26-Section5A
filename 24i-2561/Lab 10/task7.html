@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Pollution Range</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .range {
+            fill: steelblue;
+            opacity: 0.3;
+        }
+
+        .mean-line {
+            fill: none;
+            stroke: darkblue;
+            stroke-width: 3;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Monthly City PM2.5: Minimum, Maximum and Mean</h2>
+
+<svg id="chart" width="900" height="550"></svg>
+
+<script>
+
+const margin = {top: 40, right: 40, bottom: 70, left: 70};
+const width = 900 - margin.left - margin.right;
+const height = 550 - margin.top - margin.bottom;
+
+const svg = d3.select("#chart")
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+const months = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+];
+
+d3.csv("air_quality_2025.csv").then(data => {
+
+    data.forEach(d => {
+        d.date = new Date(d.date);
+        d.pm25_city = +d.pm25_city;
+    });
+
+    data = data.filter(d =>
+        !isNaN(d.date) && Number.isFinite(d.pm25_city)
+    );
+
+    // Group data by month and calculate min, max and mean
+    const monthlyData = d3.rollup(
+        data,
+        v => ({
+            min: d3.min(v, d => d.pm25_city),
+            max: d3.max(v, d => d.pm25_city),
+            mean: d3.mean(v, d => d.pm25_city)
+        }),
+        d => d.date.getMonth()
+    );
+
+    const result = Array.from(monthlyData, ([month, values]) => ({
+        month: month,
+        min: values.min,
+        max: values.max,
+        mean: values.mean
+    })).sort((a, b) => a.month - b.month);
+
+    const x = d3.scalePoint()
+        .domain(months)
+        .range([0, width])
+        .padding(0.5);
+
+    const y = d3.scaleLinear()
+        .domain([
+            0,
+            d3.max(result, d => d.max)
+        ])
+        .nice()
+        .range([height, 0]);
+
+    // Area between minimum and maximum
+    const area = d3.area()
+        .x(d => x(months[d.month]))
+        .y0(d => y(d.min))
+        .y1(d => y(d.max));
+
+    svg.append("path")
+        .datum(result)
+        .attr("class", "range")
+        .attr("d", area);
+
+    // Monthly mean line
+    const line = d3.line()
+        .x(d => x(months[d.month]))
+        .y(d => y(d.mean));
+
+    svg.append("path")
+        .datum(result)
+        .attr("class", "mean-line")
+        .attr("d", line);
+
+    // Mean points
+    svg.selectAll(".dot")
+        .data(result)
+        .enter()
+        .append("circle")
+        .attr("cx", d => x(months[d.month]))
+        .attr("cy", d => y(d.mean))
+        .attr("r", 4)
+        .attr("fill", "darkblue");
+
+    // X-axis
+    svg.append("g")
+        .attr("transform", `translate(0,${height})`)
+        .call(d3.axisBottom(x));
+
+    // Y-axis
+    svg.append("g")
+        .call(d3.axisLeft(y));
+
+    // Axis labels
+    svg.append("text")
+        .attr("x", width / 2)
+        .attr("y", height + 55)
+        .attr("text-anchor", "middle")
+        .text("Month");
+
+    svg.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -height / 2)
+        .attr("y", -50)
+        .attr("text-anchor", "middle")
+        .text("City PM2.5");
+
+    // Legend
+    const legend = svg.append("g")
+        .attr("transform", `translate(${width - 160},10)`);
+
+    legend.append("rect")
+        .attr("width", 18)
+        .attr("height", 12)
+        .attr("fill", "steelblue")
+        .attr("opacity", 0.3);
+
+    legend.append("text")
+        .attr("x", 25)
+        .attr("y", 11)
+        .text("Minimum–Maximum range");
+
+    legend.append("line")
+        .attr("x1", 0)
+        .attr("x2", 18)
+        .attr("y1", 30)
+        .attr("y2", 30)
+        .attr("stroke", "darkblue")
+        .attr("stroke-width", 3);
+
+    legend.append("text")
+        .attr("x", 25)
+        .attr("y", 34)
+        .text("Monthly Mean");
+
+});
+
+</script>
+</body>
+</html>

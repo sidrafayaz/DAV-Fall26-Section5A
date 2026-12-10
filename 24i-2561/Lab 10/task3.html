@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 3 - Cumulative Unhealthy Days</title>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263746;
+        }
+
+        .count {
+            text-align: center;
+            font-size: 18px;
+            color: #c0392b;
+            margin-bottom: 20px;
+        }
+
+        svg {
+            display: block;
+            margin: auto;
+        }
+
+        .axis text {
+            font-size: 12px;
+        }
+
+        .axis path,
+        .axis line {
+            stroke: #777;
+        }
+
+        .area {
+            fill: #e67e22;
+            opacity: 0.4;
+        }
+
+        .line {
+            fill: none;
+            stroke: #d35400;
+            stroke-width: 3;
+        }
+
+        .observation {
+            background: #eef4f8;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Cumulative Unhealthy Days - 2025</h1>
+
+    <div class="count">
+        Total Unhealthy Days: <b id="total">Loading...</b>
+    </div>
+
+    <svg id="chart" width="1000" height="550"></svg>
+
+    <div class="observation">
+        <h3>Observation</h3>
+        <p id="observation">Loading...</p>
+    </div>
+
+    <p id="error" style="color:red;text-align:center"></p>
+
+</div>
+
+<script>
+
+    // Load CSV file
+    d3.csv("air_quality_2025.csv").then(function(data) {
+
+        // Parse dates and PM2.5 values
+        let parseDate = d3.timeParse("%Y-%m-%d");
+
+        data.forEach(function(d) {
+            d.date = parseDate(d.date);
+            d.pm25_city = +d.pm25_city;
+        });
+
+        // Remove invalid data
+        data = data.filter(function(d) {
+            return d.date !== null &&
+                   Number.isFinite(d.pm25_city);
+        });
+
+        // Sort data by date
+        data.sort(function(a, b) {
+            return a.date - b.date;
+        });
+
+        // Calculate running total
+        let runningTotal = 0;
+
+        data.forEach(function(d) {
+
+            if (d.pm25_city > 75) {
+                runningTotal++;
+            }
+
+            d.cumulative = runningTotal;
+
+        });
+
+        // Final cumulative total
+        let total = runningTotal;
+
+        // Display total
+        d3.select("#total").text(total);
+
+        // SVG dimensions
+        let svg = d3.select("#chart");
+
+        let width = 1000;
+        let height = 550;
+
+        let margin = {
+            top: 40,
+            right: 40,
+            bottom: 70,
+            left: 80
+        };
+
+        let chartWidth = width - margin.left - margin.right;
+        let chartHeight = height - margin.top - margin.bottom;
+
+        let g = svg.append("g")
+            .attr("transform",
+                "translate(" + margin.left + "," + margin.top + ")");
+
+        // X scale
+        let x = d3.scaleTime()
+            .domain(d3.extent(data, function(d) {
+                return d.date;
+            }))
+            .range([0, chartWidth]);
+
+        // Y scale
+        let y = d3.scaleLinear()
+            .domain([0, total])
+            .nice()
+            .range([chartHeight, 0]);
+
+        // Draw X axis
+        g.append("g")
+            .attr("class", "axis")
+            .attr("transform",
+                "translate(0," + chartHeight + ")")
+            .call(d3.axisBottom(x)
+                .ticks(d3.timeMonth.every(1))
+                .tickFormat(d3.timeFormat("%b")));
+
+        // Draw Y axis
+        g.append("g")
+            .attr("class", "axis")
+            .call(d3.axisLeft(y));
+
+        // X axis label
+        g.append("text")
+            .attr("x", chartWidth / 2)
+            .attr("y", chartHeight + 50)
+            .attr("text-anchor", "middle")
+            .style("font-size", "15px")
+            .text("Date (2025)");
+
+        // Y axis label
+        g.append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -chartHeight / 2)
+            .attr("y", -55)
+            .attr("text-anchor", "middle")
+            .style("font-size", "15px")
+            .text("Cumulative Unhealthy Days");
+
+        // Create area
+        let area = d3.area()
+            .x(function(d) {
+                return x(d.date);
+            })
+            .y0(chartHeight)
+            .y1(function(d) {
+                return y(d.cumulative);
+            });
+
+        // Draw filled area
+        g.append("path")
+            .datum(data)
+            .attr("class", "area")
+            .attr("d", area);
+
+        // Create line
+        let line = d3.line()
+            .x(function(d) {
+                return x(d.date);
+            })
+            .y(function(d) {
+                return y(d.cumulative);
+            });
+
+        // Draw line
+        g.append("path")
+            .datum(data)
+            .attr("class", "line")
+            .attr("d", line);
+
+        // Mark final cumulative total
+        g.append("circle")
+            .attr("cx", x(data[data.length - 1].date))
+            .attr("cy", y(total))
+            .attr("r", 6)
+            .attr("fill", "#d35400");
+
+        // Label final total
+        g.append("text")
+            .attr("x", x(data[data.length - 1].date) - 5)
+            .attr("y", y(total) - 12)
+            .attr("text-anchor", "end")
+            .attr("fill", "#c0392b")
+            .style("font-weight", "bold")
+            .text(total + " days");
+
+        // Display observation
+        d3.select("#observation").text(
+            "The cumulative number of unhealthy days increased " +
+            "throughout 2025. Whenever daily PM2.5 exceeded " +
+            "75 µg/m³, the running total increased by one. " +
+            "By the end of the year, the total reached " +
+            total + " unhealthy days, matching Task 2."
+        );
+
+    }).catch(function(error) {
+
+        d3.select("#error").text(
+            "Error loading CSV: " + error.message
+        );
+
+        console.log(error);
+
+    });
+
+</script>
+
+</body>
+</html>

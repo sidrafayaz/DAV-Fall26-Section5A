@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 5 - Monthly Pollution Levels</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        svg {
+            display: block;
+            margin: auto;
+        }
+
+        .axis text {
+            font-size: 12px;
+        }
+
+        .legend {
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Monthly Distribution of Pollution Levels in 2025</h2>
+<p style="text-align:center">
+    Number of recorded days in each pollution level
+</p>
+
+<svg id="chart" width="850" height="520"></svg>
+
+<script>
+const width = 850;
+const height = 520;
+
+const margin = {
+    top: 40,
+    right: 40,
+    bottom: 80,
+    left: 70
+};
+
+const innerWidth = width - margin.left - margin.right;
+const innerHeight = height - margin.top - margin.bottom;
+
+const svg = d3.select("#chart")
+    .append("g")
+    .attr("transform",
+        `translate(${margin.left},${margin.top})`);
+
+const parseDate = d3.timeParse("%Y-%m-%d");
+
+const levels = ["Low", "Moderate", "High", "Severe"];
+
+const colors = {
+    Low: "#c7e9c0",
+    Moderate: "#74c476",
+    High: "#fd8d3c",
+    Severe: "#bd0026"
+};
+
+d3.csv("air_quality_2025.csv").then(data => {
+
+    // Convert date and PM2.5 values
+    data.forEach(d => {
+        d.date = parseDate(d.date);
+        d.pm25_city = d.pm25_city === ""
+            ? NaN
+            : +d.pm25_city;
+    });
+
+    // Keep only valid dates and PM2.5 readings
+    data = data.filter(d =>
+        d.date !== null &&
+        !isNaN(d.pm25_city)
+    );
+
+    // Create 12 monthly records
+    const monthlyData = d3.range(12).map(month => ({
+        month: month,
+        Low: 0,
+        Moderate: 0,
+        High: 0,
+        Severe: 0,
+        total: 0
+    }));
+
+    // Count pollution levels in each month
+    data.forEach(d => {
+
+        const month = d.date.getMonth();
+        const value = d.pm25_city;
+
+        if (value <= 35) {
+            monthlyData[month].Low++;
+        }
+        else if (value <= 75) {
+            monthlyData[month].Moderate++;
+        }
+        else if (value <= 150) {
+            monthlyData[month].High++;
+        }
+        else {
+            monthlyData[month].Severe++;
+        }
+
+        monthlyData[month].total++;
+    });
+
+    const monthNames = [
+        "Jan", "Feb", "Mar", "Apr",
+        "May", "Jun", "Jul", "Aug",
+        "Sep", "Oct", "Nov", "Dec"
+    ];
+
+    // X scale
+    const x = d3.scaleBand()
+        .domain(monthNames)
+        .range([0, innerWidth])
+        .padding(0.2);
+
+    // Find the maximum monthly total
+    const maxDays = d3.max(monthlyData, d => d.total);
+
+    // Y scale
+    const y = d3.scaleLinear()
+        .domain([0, maxDays])
+        .nice()
+        .range([innerHeight, 0]);
+
+    // Create stacked data
+    const stackedData = d3.stack()
+        .keys(levels)(monthlyData);
+
+    // Draw stacked bars
+    svg.selectAll(".layer")
+        .data(stackedData)
+        .enter()
+        .append("g")
+        .attr("class", "layer")
+        .attr("fill", d => colors[d.key])
+        .selectAll("rect")
+        .data(d => d)
+        .enter()
+        .append("rect")
+        .attr("x", d => x(monthNames[d.data.month]))
+        .attr("y", d => y(d[1]))
+        .attr("height", d => y(d[0]) - y(d[1]))
+        .attr("width", x.bandwidth());
+
+    // Add numbers inside the bar sections
+    stackedData.forEach(layer => {
+
+        svg.selectAll(".label-" + layer.key)
+            .data(layer)
+            .enter()
+            .append("text")
+            .attr("x", d =>
+                x(monthNames[d.data.month]) + x.bandwidth() / 2
+            )
+            .attr("y", d =>
+                y(d[0] + (d[1] - d[0]) / 2) + 4
+            )
+            .attr("text-anchor", "middle")
+            .attr("font-size", "11px")
+            .attr("fill", "#222")
+            .text(d => {
+                const count = d[1] - d[0];
+                return count > 0 ? count : "";
+            });
+    });
+
+    // X axis
+    svg.append("g")
+        .attr("transform", `translate(0,${innerHeight})`)
+        .call(d3.axisBottom(x));
+
+    // Y axis
+    svg.append("g")
+        .call(d3.axisLeft(y).ticks(maxDays));
+
+    // Y axis label
+    svg.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -innerHeight / 2)
+        .attr("y", -50)
+        .attr("text-anchor", "middle")
+        .text("Number of Days");
+
+    // Legend
+    const legend = svg.append("g")
+        .attr("transform", `translate(0,${innerHeight + 50})`);
+
+    levels.forEach((level, i) => {
+
+        const item = legend.append("g")
+            .attr("transform", `translate(${i * 150},0)`);
+
+        item.append("rect")
+            .attr("width", 15)
+            .attr("height", 15)
+            .attr("fill", colors[level]);
+
+        item.append("text")
+            .attr("x", 22)
+            .attr("y", 12)
+            .attr("class", "legend")
+            .text(level);
+    });
+
+    // Show monthly totals and missing-day information
+    const totalRecorded = d3.sum(monthlyData, d => d.total);
+    const missingDays = 365 - totalRecorded;
+
+    d3.select("body")
+        .append("p")
+        .style("text-align", "center")
+        .text(
+            `Total recorded days: ${totalRecorded} | Missing readings: ${missingDays}`
+        );
+
+});
+</script>
+
+</body>
+</html>

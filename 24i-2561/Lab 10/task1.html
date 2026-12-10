@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 1 - Air Quality Data Inspection</title>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263746;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .result {
+            background: #eef4f8;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 6px;
+        }
+
+        .result h3 {
+            margin: 0 0 8px;
+            color: #34495e;
+        }
+
+        .result p {
+            font-size: 20px;
+            margin: 0;
+            color: #172b3a;
+        }
+
+        .observation {
+            background: #fff3cd;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        #error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Air Quality Data Inspection - 2025</h1>
+
+        <div class="result">
+            <h3>Total Number of Rows</h3>
+            <p id="rows">Loading...</p>
+        </div>
+
+        <div class="result">
+            <h3>First Date</h3>
+            <p id="firstDate">Loading...</p>
+        </div>
+
+        <div class="result">
+            <h3>Last Date</h3>
+            <p id="lastDate">Loading...</p>
+        </div>
+
+        <div class="result">
+            <h3>Total Days in 2025</h3>
+            <p id="totalDays">Loading...</p>
+        </div>
+
+        <div class="result">
+            <h3>Missing Days</h3>
+            <p id="missingDays">Loading...</p>
+        </div>
+
+        <div class="observation">
+            <h3>Observation</h3>
+            <p id="observation">Loading...</p>
+        </div>
+
+        <p id="error"></p>
+
+    </div>
+
+   
+<script>
+
+if (typeof d3 === "undefined") {
+
+    document.getElementById("error").textContent =
+        "D3.js could not load. Check your internet connection.";
+
+} else {
+
+    d3.csv("air_quality_2025.csv").then(function(data) {
+
+        // Parse dates
+        let parseDate = d3.timeParse("%Y-%m-%d");
+
+        data.forEach(function(d) {
+            d.date = parseDate(d.date);
+        });
+
+        // Remove invalid dates
+        data = data.filter(d => d.date !== null);
+
+        // Sort dates
+        data.sort((a, b) => a.date - b.date);
+
+        // Count rows
+        let totalRows = data.length;
+
+        // First and last dates
+        let firstDate = data[0].date;
+        let lastDate = data[data.length - 1].date;
+
+        // Total days in 2025
+        let start = new Date(2025, 0, 1);
+        let end = new Date(2026, 0, 1);
+
+        let totalDays = d3.timeDay.count(start, end);
+
+        // Find missing dates
+        let recordedDates = new Set(
+            data.map(d => d3.timeFormat("%Y-%m-%d")(d.date))
+        );
+
+        let missingDates = [];
+
+        for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+
+            let date = d3.timeFormat("%Y-%m-%d")(d);
+
+            if (!recordedDates.has(date)) {
+                missingDates.push(date);
+            }
+        }
+
+        let missingDays = missingDates.length;
+
+        // Display results
+        document.getElementById("rows").textContent = totalRows;
+
+        document.getElementById("firstDate").textContent =
+            d3.timeFormat("%d %B %Y")(firstDate);
+
+        document.getElementById("lastDate").textContent =
+            d3.timeFormat("%d %B %Y")(lastDate);
+
+        document.getElementById("totalDays").textContent = totalDays;
+
+        document.getElementById("missingDays").textContent = missingDays;
+
+        document.getElementById("observation").textContent =
+            "The dataset contains " + totalRows +
+            " rows, while 2025 has " + totalDays +
+            " days. Therefore, " + missingDays +
+            " dates have no recorded data.";
+
+    }).catch(function(error) {
+
+        document.getElementById("error").textContent =
+            "CSV Error: " + error.message +
+            ". Check the CSV file location and filename.";
+
+        console.log(error);
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task 4 - City vs Suburb PM2.5</title>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #263746;
+        }
+
+        svg {
+            display: block;
+            margin: auto;
+        }
+
+        .axis text {
+            font-size: 12px;
+        }
+
+        .axis path,
+        .axis line {
+            stroke: #777;
+        }
+
+        .city-line {
+            fill: none;
+            stroke: steelblue;
+            stroke-width: 2;
+        }
+
+        .suburb-line {
+            fill: none;
+            stroke: green;
+            stroke-width: 2;
+        }
+
+        .legend {
+            text-align: center;
+            margin: 15px;
+            font-size: 15px;
+        }
+
+        .observation {
+            background: #eef4f8;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>City Centre vs Suburb PM2.5 - 2025</h1>
+
+    <div class="legend">
+        <span style="color:steelblue">
+            ━ City Centre
+        </span>
+
+        &nbsp;&nbsp;&nbsp;
+
+        <span style="color:green">
+            ━ Suburb
+        </span>
+    </div>
+
+    <svg id="chart" width="1000" height="550"></svg>
+
+    <div class="observation">
+        <h3>Observation</h3>
+        <p id="observation">Loading...</p>
+    </div>
+
+    <p id="error" style="color:red;text-align:center"></p>
+
+</div>
+
+<script>
+
+    // Load CSV file
+    d3.csv("air_quality_2025.csv").then(function(data) {
+
+        // Parse dates and PM2.5 values
+        let parseDate = d3.timeParse("%Y-%m-%d");
+
+        data.forEach(function(d) {
+            d.date = parseDate(d.date);
+            d.pm25_city = +d.pm25_city;
+            d.pm25_suburb = +d.pm25_suburb;
+        });
+
+        // Remove invalid data
+        data = data.filter(function(d) {
+            return d.date !== null &&
+                   Number.isFinite(d.pm25_city) &&
+                   Number.isFinite(d.pm25_suburb);
+        });
+
+        // Sort data by date
+        data.sort(function(a, b) {
+            return a.date - b.date;
+        });
+
+        // Calculate maximum value
+        let maxValue = d3.max(data, function(d) {
+            return Math.max(d.pm25_city, d.pm25_suburb);
+        });
+
+        // SVG dimensions
+        let svg = d3.select("#chart");
+
+        let width = 1000;
+        let height = 550;
+
+        let margin = {
+            top: 40,
+            right: 40,
+            bottom: 70,
+            left: 80
+        };
+
+        let chartWidth = width - margin.left - margin.right;
+        let chartHeight = height - margin.top - margin.bottom;
+
+        let g = svg.append("g")
+            .attr("transform",
+                "translate(" + margin.left + "," + margin.top + ")");
+
+        // X scale
+        let x = d3.scaleTime()
+            .domain(d3.extent(data, function(d) {
+                return d.date;
+            }))
+            .range([0, chartWidth]);
+
+        // Y scale
+        let y = d3.scaleLinear()
+            .domain([0, maxValue + 30])
+            .nice()
+            .range([chartHeight, 0]);
+
+        // Draw X axis
+        g.append("g")
+            .attr("class", "axis")
+            .attr("transform",
+                "translate(0," + chartHeight + ")")
+            .call(d3.axisBottom(x)
+                .ticks(d3.timeMonth.every(1))
+                .tickFormat(d3.timeFormat("%b")));
+
+        // Draw Y axis
+        g.append("g")
+            .attr("class", "axis")
+            .call(d3.axisLeft(y));
+
+        // X axis label
+        g.append("text")
+            .attr("x", chartWidth / 2)
+            .attr("y", chartHeight + 50)
+            .attr("text-anchor", "middle")
+            .style("font-size", "15px")
+            .text("Date (2025)");
+
+        // Y axis label
+        g.append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -chartHeight / 2)
+            .attr("y", -55)
+            .attr("text-anchor", "middle")
+            .style("font-size", "15px")
+            .text("PM2.5 (µg/m³)");
+
+        // Create city line
+        let cityLine = d3.line()
+            .x(function(d) {
+                return x(d.date);
+            })
+            .y(function(d) {
+                return y(d.pm25_city);
+            });
+
+        // Draw city line
+        g.append("path")
+            .datum(data)
+            .attr("class", "city-line")
+            .attr("d", cityLine);
+
+        // Create suburb line
+        let suburbLine = d3.line()
+            .x(function(d) {
+                return x(d.date);
+            })
+            .y(function(d) {
+                return y(d.pm25_suburb);
+            });
+
+        // Draw suburb line
+        g.append("path")
+            .datum(data)
+            .attr("class", "suburb-line")
+            .attr("d", suburbLine);
+
+        // Display observation
+        let cityAverage = d3.mean(data, function(d) {
+            return d.pm25_city;
+        });
+
+        let suburbAverage = d3.mean(data, function(d) {
+            return d.pm25_suburb;
+        });
+
+        let message = "The average PM2.5 level in the city centre was " +
+            cityAverage.toFixed(2) + " µg/m³, while the suburb average was " +
+            suburbAverage.toFixed(2) + " µg/m³. ";
+
+        if (cityAverage > suburbAverage) {
+            message += "Overall, the city centre had higher average pollution.";
+        }
+        else if (suburbAverage > cityAverage) {
+            message += "Overall, the suburb had higher average pollution.";
+        }
+        else {
+            message += "Both locations had the same average pollution.";
+        }
+
+        d3.select("#observation").text(message);
+
+    }).catch(function(error) {
+
+        d3.select("#error").text(
+            "Error loading CSV: " + error.message
+        );
+
+        console.log(error);
+
+    });
+
+</script>
+
+</body>
+</html>

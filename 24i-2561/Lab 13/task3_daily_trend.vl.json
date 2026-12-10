@@ -1,0 +1,79 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "data": {
+  "url": "https://raw.githubusercontent.com/mahnoor-i242561/data/refs/heads/main/air_quality.csv",
+  "format": {
+   "type": "csv",
+   "parse": {
+    "pm25": "number",
+    "temperature_c": "number",
+    "wind_speed_kmh": "number",
+    "date": "date"
+   }
+  }
+ },
+ "transform": [
+  {
+   "filter": "isValid(datum.pm25)"
+  }
+ ],
+ "width": 700,
+ "title": "Daily PM2.5 with alert limit 75",
+ "layer": [
+  {
+   "mark": "line",
+   "encoding": {
+    "x": {
+     "field": "date",
+     "type": "temporal"
+    },
+    "y": {
+     "field": "pm25",
+     "type": "quantitative",
+     "title": "PM2.5"
+    },
+    "color": {
+     "field": "station",
+     "type": "nominal"
+    },
+    "tooltip": [
+     {
+      "field": "date",
+      "type": "temporal"
+     },
+     {
+      "field": "station",
+      "type": "nominal"
+     },
+     {
+      "field": "pm25",
+      "type": "quantitative"
+     }
+    ]
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "limit": 75
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "color": "red",
+    "strokeDash": [
+     6,
+     4
+    ]
+   },
+   "encoding": {
+    "y": {
+     "field": "limit",
+     "type": "quantitative"
+    }
+   }
+  }
+ ]
+}

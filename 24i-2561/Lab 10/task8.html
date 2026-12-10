@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>7-Day Moving Average of PM2.5</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .daily-line {
+            fill: none;
+            stroke: steelblue;
+            stroke-width: 1;
+            opacity: 0.3;
+        }
+
+        .average-line {
+            fill: none;
+            stroke: darkred;
+            stroke-width: 3;
+        }
+
+        .gap {
+            fill: orange;
+            opacity: 0.2;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Daily City PM2.5 and 7-Day Moving Average</h2>
+
+<p id="missing-note"></p>
+
+<svg id="chart" width="1000" height="600"></svg>
+
+<script>
+
+const margin = {top: 50, right: 40, bottom: 70, left: 70};
+const width = 1000 - margin.left - margin.right;
+const height = 600 - margin.top - margin.bottom;
+
+const svg = d3.select("#chart")
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+d3.csv("air_quality_2025.csv").then(data => {
+
+    // Convert date and PM2.5 into proper values
+    data.forEach(d => {
+        d.date = d3.timeParse("%Y-%m-%d")(d.date);
+        d.pm25_city = +d.pm25_city;
+    });
+
+    // Remove invalid records
+    data = data.filter(d =>
+        d.date !== null &&
+        Number.isFinite(d.pm25_city)
+    );
+
+    // Sort data by date
+    data.sort((a, b) => a.date - b.date);
+
+    // Find gaps and divide data into continuous sections
+    let segment = 0;
+    let missingDays = 0;
+    const gaps = [];
+
+    for (let i = 0; i < data.length; i++) {
+
+        data[i].segment = segment;
+
+        if (i > 0) {
+
+            let difference = d3.timeDay.count(
+                data[i - 1].date,
+                data[i].date
+            );
+
+            if (difference > 1) {
+
+                let missing = difference - 1;
+
+                missingDays += missing;
+
+                gaps.push({
+                    start: d3.timeDay.offset(data[i - 1].date, 0.5),
+                    end: d3.timeDay.offset(data[i].date, -0.5),
+                    days: missing
+                });
+
+                segment++;
+                data[i].segment = segment;
+            }
+        }
+    }
+
+    // Calculate 7-day moving average separately in each section
+    const groups = d3.groups(data, d => d.segment);
+
+    groups.forEach(([key, values]) => {
+
+        for (let i = 0; i < values.length; i++) {
+
+            if (i >= 6) {
+
+                let total = 0;
+
+                for (let j = i - 6; j <= i; j++) {
+                    total += values[j].pm25_city;
+                }
+
+                values[i].average = total / 7;
+
+            } else {
+                values[i].average = null;
+            }
+        }
+    });
+
+    // Display missing days
+    d3.select("#missing-note")
+        .text("Total missing days: " + missingDays);
+
+    // X-axis scale
+    const x = d3.scaleTime()
+        .domain(d3.extent(data, d => d.date))
+        .range([0, width]);
+
+    // Y-axis scale
+    const y = d3.scaleLinear()
+        .domain([0, d3.max(data, d => d.pm25_city)])
+        .nice()
+        .range([height, 0]);
+
+    // Shade missing-data gaps
+    svg.selectAll(".gap")
+        .data(gaps)
+        .enter()
+        .append("rect")
+        .attr("class", "gap")
+        .attr("x", d => x(d.start))
+        .attr("y", 0)
+        .attr("width", d => x(d.end) - x(d.start))
+        .attr("height", height);
+
+    // Label missing-data gaps
+    svg.selectAll(".gap-label")
+        .data(gaps)
+        .enter()
+        .append("text")
+        .attr("x", d => (x(d.start) + x(d.end)) / 2)
+        .attr("y", 20)
+        .attr("text-anchor", "middle")
+        .style("font-size", "11px")
+        .text("No data: sensor offline");
+
+    // Line for daily values
+    const dailyLine = d3.line()
+        .x(d => x(d.date))
+        .y(d => y(d.pm25_city));
+
+    // Line for moving average
+    const averageLine = d3.line()
+        .x(d => x(d.date))
+        .y(d => y(d.average));
+
+    // Draw lines separately for every continuous section
+    groups.forEach(([key, values]) => {
+
+        svg.append("path")
+            .datum(values)
+            .attr("class", "daily-line")
+            .attr("d", dailyLine);
+
+        let averageValues = values.filter(
+            d => d.average !== null
+        );
+
+        svg.append("path")
+            .datum(averageValues)
+            .attr("class", "average-line")
+            .attr("d", averageLine);
+    });
+
+    // X-axis
+    svg.append("g")
+        .attr("transform", `translate(0,${height})`)
+        .call(d3.axisBottom(x));
+
+    // Y-axis
+    svg.append("g")
+        .call(d3.axisLeft(y));
+
+    // X-axis label
+    svg.append("text")
+        .attr("x", width / 2)
+        .attr("y", height + 55)
+        .attr("text-anchor", "middle")
+        .text("Date");
+
+    // Y-axis label
+    svg.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -height / 2)
+        .attr("y", -50)
+        .attr("text-anchor", "middle")
+        .text("City PM2.5");
+
+    // Legend
+    const legend = svg.append("g")
+        .attr("transform", `translate(${width - 190},10)`);
+
+    legend.append("line")
+        .attr("x1", 0)
+        .attr("x2", 25)
+        .attr("y1", 0)
+        .attr("y2", 0)
+        .attr("stroke", "steelblue")
+        .attr("opacity", 0.3)
+        .attr("stroke-width", 2);
+
+    legend.append("text")
+        .attr("x", 32)
+        .attr("y", 4)
+        .text("Daily PM2.5");
+
+    legend.append("line")
+        .attr("x1", 0)
+        .attr("x2", 25)
+        .attr("y1", 25)
+        .attr("y2", 25)
+        .attr("stroke", "darkred")
+        .attr("stroke-width", 3);
+
+    legend.append("text")
+        .attr("x", 32)
+        .attr("y", 29)
+        .text("7-Day Moving Average");
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "data": {
+  "url": "https://raw.githubusercontent.com/mahnoor-i242561/data/refs/heads/main/air_quality.csv",
+  "format": {
+   "type": "csv",
+   "parse": {
+    "pm25": "number",
+    "temperature_c": "number",
+    "wind_speed_kmh": "number",
+    "date": "date"
+   }
+  }
+ },
+ "transform": [
+  {
+   "calculate": "isValid(datum.pm25) ? 0 : 1",
+   "as": "missing"
+  }
+ ],
+ "title": "Missing pm25 readings per station (12 of 276 rows)",
+ "mark": "bar",
+ "encoding": {
+  "x": {
+   "field": "station",
+   "type": "nominal"
+  },
+  "y": {
+   "aggregate": "sum",
+   "field": "missing",
+   "type": "quantitative",
+   "title": "Missing pm25"
+  },
+  "tooltip": [
+   {
+    "field": "station",
+    "type": "nominal"
+   },
+   {
+    "aggregate": "sum",
+    "field": "missing",
+    "type": "quantitative",
+    "title": "Missing"
+   }
+  ]
+ }
+}

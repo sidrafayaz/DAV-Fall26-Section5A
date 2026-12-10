@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Pollution Time Series</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .main-line {
+            fill: none;
+            stroke: steelblue;
+            stroke-width: 2;
+        }
+
+        .overview-line {
+            fill: none;
+            stroke: darkred;
+            stroke-width: 1.5;
+        }
+
+        .brush .selection {
+            fill: steelblue;
+            fill-opacity: 0.3;
+            stroke: steelblue;
+        }
+
+        button {
+            padding: 8px 18px;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Interactive City PM2.5 Time Series</h2>
+
+<button id="reset">Reset to Full Year</button>
+
+<h3>Main Chart</h3>
+<svg id="mainChart" width="1000" height="400"></svg>
+
+<h3>Year Overview (Select a Range)</h3>
+<svg id="overview" width="1000" height="180"></svg>
+
+<script>
+
+const margin = {top: 30, right: 40, bottom: 50, left: 70};
+
+const mainWidth = 1000 - margin.left - margin.right;
+const mainHeight = 400 - margin.top - margin.bottom;
+
+const overviewHeight = 180 - margin.top - margin.bottom;
+
+const mainSvg = d3.select("#mainChart")
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+const overviewSvg = d3.select("#overview")
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+d3.csv("air_quality_2025.csv").then(data => {
+
+    data.forEach(d => {
+        d.date = d3.timeParse("%Y-%m-%d")(d.date);
+        d.pm25_city = +d.pm25_city;
+    });
+
+    data = data.filter(d =>
+        d.date !== null &&
+        Number.isFinite(d.pm25_city)
+    );
+
+    data.sort((a, b) => a.date - b.date);
+
+    // Full year scales
+    const xFull = d3.scaleTime()
+        .domain(d3.extent(data, d => d.date))
+        .range([0, mainWidth]);
+
+    const y = d3.scaleLinear()
+        .domain([0, d3.max(data, d => d.pm25_city)])
+        .nice()
+        .range([mainHeight, 0]);
+
+    // Main chart scales
+    const xMain = d3.scaleTime()
+        .domain(xFull.domain())
+        .range([0, mainWidth]);
+
+    // Overview chart scales
+    const xOverview = d3.scaleTime()
+        .domain(xFull.domain())
+        .range([0, mainWidth]);
+
+    const yOverview = d3.scaleLinear()
+        .domain(y.domain())
+        .range([overviewHeight, 0]);
+
+    // Main chart line
+    const mainLine = d3.line()
+        .x(d => xMain(d.date))
+        .y(d => y(d.pm25_city));
+
+    // Overview line
+    const overviewLine = d3.line()
+        .x(d => xOverview(d.date))
+        .y(d => yOverview(d.pm25_city));
+
+    // Draw main chart line
+    const mainPath = mainSvg.append("path")
+        .datum(data)
+        .attr("class", "main-line")
+        .attr("d", mainLine);
+
+    // Main chart axes
+    const xAxisMain = mainSvg.append("g")
+        .attr("transform", `translate(0,${mainHeight})`)
+        .call(d3.axisBottom(xMain));
+
+    mainSvg.append("g")
+        .call(d3.axisLeft(y));
+
+    // Main chart labels
+    mainSvg.append("text")
+        .attr("x", mainWidth / 2)
+        .attr("y", mainHeight + 42)
+        .attr("text-anchor", "middle")
+        .text("Date");
+
+    mainSvg.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -mainHeight / 2)
+        .attr("y", -50)
+        .attr("text-anchor", "middle")
+        .text("City PM2.5");
+
+    // Draw overview line
+    overviewSvg.append("path")
+        .datum(data)
+        .attr("class", "overview-line")
+        .attr("d", overviewLine);
+
+    // Overview axis
+    overviewSvg.append("g")
+        .attr("transform", `translate(0,${overviewHeight})`)
+        .call(d3.axisBottom(xOverview));
+
+    overviewSvg.append("g")
+        .call(d3.axisLeft(yOverview).ticks(4));
+
+    // Brush for selecting dates
+    const brush = d3.brushX()
+        .extent([
+            [0, 0],
+            [mainWidth, overviewHeight]
+        ])
+        .on("brush end", updateChart);
+
+    const brushGroup = overviewSvg.append("g")
+        .attr("class", "brush")
+        .call(brush);
+
+    // Update main chart according to selected range
+    function updateChart(event) {
+
+        let selection = event.selection;
+
+        if (!selection) {
+            xMain.domain(xFull.domain());
+        } else {
+            let dates = selection.map(xOverview.invert);
+            xMain.domain(dates);
+        }
+
+        mainPath.attr("d", mainLine);
+
+        xAxisMain.call(d3.axisBottom(xMain));
+    }
+
+    // Reset button
+    d3.select("#reset").on("click", function() {
+
+        brushGroup.call(brush.move, null);
+
+        xMain.domain(xFull.domain());
+
+        mainPath.attr("d", mainLine);
+
+        xAxisMain.call(d3.axisBottom(xMain));
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

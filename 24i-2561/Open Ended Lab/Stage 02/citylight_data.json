@@ -1,0 +1,3095 @@
+{
+  "year": 2025,
+  "feeders": [
+    {
+      "id": "F01",
+      "name": "Clocktower Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 1043,
+      "loss_rate": 0.1492,
+      "collection_rate": 0.7765,
+      "outage_hours": 93.55,
+      "outage_count": 61,
+      "loading_ratio": 0.8226,
+      "billed_rs": 53733103.0,
+      "paid_rs": 41722459.0,
+      "unpaid_rs": 12010644.0,
+      "unbilled_kwh": 214523.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 105822.0,
+          "billed_kwh": 83489.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 105228.0,
+          "billed_kwh": 81885.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 116335.0,
+          "billed_kwh": 89103.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 133128.0,
+          "billed_kwh": 100325.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 150851.0,
+          "billed_kwh": 118546.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 166519.0,
+          "billed_kwh": 126997.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 169223.0,
+          "billed_kwh": 129633.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 0.0,
+          "billed_kwh": 114507.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 142315.0,
+          "billed_kwh": 109882.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 127716.0,
+          "billed_kwh": 97513.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 105755.0,
+          "billed_kwh": 81901.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 115087.0,
+          "billed_kwh": 89675.0
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Library Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2632,
+      "loss_rate": 0.1708,
+      "collection_rate": 0.8147,
+      "outage_hours": 70.3,
+      "outage_count": 50,
+      "loading_ratio": 0.7639,
+      "billed_rs": 173351760.0,
+      "paid_rs": 141223352.0,
+      "unpaid_rs": 32128408.0,
+      "unbilled_kwh": 811712.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 336849.0,
+          "billed_kwh": 284521.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 320482.0,
+          "billed_kwh": 268904.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 353963.0,
+          "billed_kwh": 290477.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 390308.0,
+          "billed_kwh": 321035.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 445614.0,
+          "billed_kwh": 372981.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 475053.0,
+          "billed_kwh": 390906.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 491277.0,
+          "billed_kwh": 410509.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 494519.0,
+          "billed_kwh": 407974.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 420618.0,
+          "billed_kwh": 352060.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 361683.0,
+          "billed_kwh": 301285.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 321291.0,
+          "billed_kwh": 259039.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 340626.0,
+          "billed_kwh": 280880.0
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Museum Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 1921,
+      "loss_rate": 0.2005,
+      "collection_rate": 0.7664,
+      "outage_hours": 34.68,
+      "outage_count": 32,
+      "loading_ratio": 0.6362,
+      "billed_rs": 137752172.0,
+      "paid_rs": 105573150.0,
+      "unpaid_rs": 32179022.0,
+      "unbilled_kwh": 785206.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 269860.0,
+          "billed_kwh": 211445.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 260621.0,
+          "billed_kwh": 213294.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 296195.0,
+          "billed_kwh": 233888.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 327987.0,
+          "billed_kwh": 262790.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 368873.0,
+          "billed_kwh": 296083.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 402892.0,
+          "billed_kwh": 318073.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 411827.0,
+          "billed_kwh": 333770.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 389331.0,
+          "billed_kwh": 310737.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 357999.0,
+          "billed_kwh": 285846.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 286674.0,
+          "billed_kwh": 224869.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 269565.0,
+          "billed_kwh": 216903.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 274637.0,
+          "billed_kwh": 223557.0
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "Old Bazaar Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 805,
+      "loss_rate": 0.3523,
+      "collection_rate": 0.6729,
+      "outage_hours": 57.15,
+      "outage_count": 29,
+      "loading_ratio": 0.6106,
+      "billed_rs": 40804085.0,
+      "paid_rs": 27455825.0,
+      "unpaid_rs": 13348260.0,
+      "unbilled_kwh": 505388.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 98066.0,
+          "billed_kwh": 63644.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 99862.0,
+          "billed_kwh": 65886.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 104222.0,
+          "billed_kwh": 67359.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 113204.0,
+          "billed_kwh": 75472.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 130425.0,
+          "billed_kwh": 85466.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 149019.0,
+          "billed_kwh": 94832.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 159322.0,
+          "billed_kwh": 100314.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 143330.0,
+          "billed_kwh": 91492.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 127194.0,
+          "billed_kwh": 83543.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 108574.0,
+          "billed_kwh": 70177.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 99517.0,
+          "billed_kwh": 64886.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 101713.0,
+          "billed_kwh": 65989.0
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "City Park Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2468,
+      "loss_rate": 0.149,
+      "collection_rate": 0.8871,
+      "outage_hours": 47.82,
+      "outage_count": 29,
+      "loading_ratio": 0.5874,
+      "billed_rs": 191757235.0,
+      "paid_rs": 170100793.0,
+      "unpaid_rs": 21656442.0,
+      "unbilled_kwh": 763173.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 352326.0,
+          "billed_kwh": 299816.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 345517.0,
+          "billed_kwh": 291247.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 364892.0,
+          "billed_kwh": 311572.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 424437.0,
+          "billed_kwh": 359283.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 468737.0,
+          "billed_kwh": 396485.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 541008.0,
+          "billed_kwh": 466382.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 525871.0,
+          "billed_kwh": 447609.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 533374.0,
+          "billed_kwh": 447191.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 439975.0,
+          "billed_kwh": 376034.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 405752.0,
+          "billed_kwh": 347267.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 346180.0,
+          "billed_kwh": 296967.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 373756.0,
+          "billed_kwh": 318799.0
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Station Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2703,
+      "loss_rate": 0.1359,
+      "collection_rate": 0.9505,
+      "outage_hours": 65.35,
+      "outage_count": 42,
+      "loading_ratio": 0.7346,
+      "billed_rs": 158114649.0,
+      "paid_rs": 150292911.0,
+      "unpaid_rs": 7821738.0,
+      "unbilled_kwh": 566391.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 304051.0,
+          "billed_kwh": 262072.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 272100.0,
+          "billed_kwh": 234645.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 299735.0,
+          "billed_kwh": 262534.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 326849.0,
+          "billed_kwh": 277514.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 384424.0,
+          "billed_kwh": 332802.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 424085.0,
+          "billed_kwh": 363339.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 441904.0,
+          "billed_kwh": 391948.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 429352.0,
+          "billed_kwh": 367252.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 384954.0,
+          "billed_kwh": 335328.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 310188.0,
+          "billed_kwh": 272041.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 287284.0,
+          "billed_kwh": 244619.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 303285.0,
+          "billed_kwh": 257726.0
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Court Road Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2106,
+      "loss_rate": 0.0746,
+      "collection_rate": 0.8891,
+      "outage_hours": 50.5,
+      "outage_count": 37,
+      "loading_ratio": 0.6354,
+      "billed_rs": 106544047.0,
+      "paid_rs": 94732406.0,
+      "unpaid_rs": 11811641.0,
+      "unbilled_kwh": 205868.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 192474.0,
+          "billed_kwh": 168680.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 183130.0,
+          "billed_kwh": 162097.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 208857.0,
+          "billed_kwh": 234274.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 231520.0,
+          "billed_kwh": 201838.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 268135.0,
+          "billed_kwh": 233858.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 279499.0,
+          "billed_kwh": 246754.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 289859.0,
+          "billed_kwh": 339307.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 278592.0,
+          "billed_kwh": 247393.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 244073.0,
+          "billed_kwh": 211481.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 213684.0,
+          "billed_kwh": 186950.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 181232.0,
+          "billed_kwh": 156991.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 189992.0,
+          "billed_kwh": 165556.0
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "name": "Fountain Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2595,
+      "loss_rate": 0.1929,
+      "collection_rate": 0.8134,
+      "outage_hours": 54.47,
+      "outage_count": 39,
+      "loading_ratio": 0.5644,
+      "billed_rs": 167467723.0,
+      "paid_rs": 136226258.0,
+      "unpaid_rs": 31241465.0,
+      "unbilled_kwh": 908806.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 316368.0,
+          "billed_kwh": 253427.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 301033.0,
+          "billed_kwh": 245994.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 361531.0,
+          "billed_kwh": 283179.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 390840.0,
+          "billed_kwh": 315284.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 423762.0,
+          "billed_kwh": 344438.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 485499.0,
+          "billed_kwh": 392327.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 479940.0,
+          "billed_kwh": 389534.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 484368.0,
+          "billed_kwh": 387457.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 442138.0,
+          "billed_kwh": 351345.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 365560.0,
+          "billed_kwh": 299017.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 324581.0,
+          "billed_kwh": 266593.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 334635.0,
+          "billed_kwh": 272854.0
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "name": "Stadium Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2536,
+      "loss_rate": 0.1266,
+      "collection_rate": 0.874,
+      "outage_hours": 42.45,
+      "outage_count": 29,
+      "loading_ratio": 0.6618,
+      "billed_rs": 180000563.0,
+      "paid_rs": 157322312.0,
+      "unpaid_rs": 22678251.0,
+      "unbilled_kwh": 593072.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 324103.0,
+          "billed_kwh": 291608.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 317911.0,
+          "billed_kwh": 277532.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 336879.0,
+          "billed_kwh": 295125.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 393997.0,
+          "billed_kwh": 339476.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 427823.0,
+          "billed_kwh": 374518.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 493215.0,
+          "billed_kwh": 418498.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 490958.0,
+          "billed_kwh": 429176.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 462907.0,
+          "billed_kwh": 404772.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 419256.0,
+          "billed_kwh": 376887.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 352281.0,
+          "billed_kwh": 300815.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 328662.0,
+          "billed_kwh": 288615.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 335236.0,
+          "billed_kwh": 293134.0
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "name": "Garden Feeder",
+      "region": "Central",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 1820,
+      "loss_rate": 0.1432,
+      "collection_rate": 0.9223,
+      "outage_hours": 75.78,
+      "outage_count": 42,
+      "loading_ratio": 0.7638,
+      "billed_rs": 139007211.0,
+      "paid_rs": 128206120.0,
+      "unpaid_rs": 10801091.0,
+      "unbilled_kwh": 529334.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 266718.0,
+          "billed_kwh": 229806.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 239425.0,
+          "billed_kwh": 203048.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 278458.0,
+          "billed_kwh": 241860.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 303914.0,
+          "billed_kwh": 258407.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 331083.0,
+          "billed_kwh": 281726.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 381266.0,
+          "billed_kwh": 327262.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 376849.0,
+          "billed_kwh": 324656.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 375984.0,
+          "billed_kwh": 324218.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 317183.0,
+          "billed_kwh": 265257.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 299383.0,
+          "billed_kwh": 260239.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 252962.0,
+          "billed_kwh": 217990.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 273756.0,
+          "billed_kwh": 233178.0
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "name": "Foundry Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 693,
+      "loss_rate": 0.106,
+      "collection_rate": 0.9667,
+      "outage_hours": 34.4,
+      "outage_count": 25,
+      "loading_ratio": 0.621,
+      "billed_rs": 199722680.0,
+      "paid_rs": 193076868.0,
+      "unpaid_rs": 6645812.0,
+      "unbilled_kwh": 520241.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 343534.0,
+          "billed_kwh": 310667.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 336997.0,
+          "billed_kwh": 302769.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 349302.0,
+          "billed_kwh": 311867.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 414378.0,
+          "billed_kwh": 373032.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 462182.0,
+          "billed_kwh": 414842.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 503911.0,
+          "billed_kwh": 452443.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 514322.0,
+          "billed_kwh": 462712.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 483262.0,
+          "billed_kwh": 430981.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 445178.0,
+          "billed_kwh": 384194.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 361851.0,
+          "billed_kwh": 324321.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 333199.0,
+          "billed_kwh": 289994.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 360535.0,
+          "billed_kwh": 330588.0
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "name": "Textile Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 495,
+      "loss_rate": 0.1497,
+      "collection_rate": 0.8745,
+      "outage_hours": 41.3,
+      "outage_count": 29,
+      "loading_ratio": 0.679,
+      "billed_rs": 127343529.0,
+      "paid_rs": 111367988.0,
+      "unpaid_rs": 15975541.0,
+      "unbilled_kwh": 492954.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 218619.0,
+          "billed_kwh": 189847.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 227411.0,
+          "billed_kwh": 196025.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 231048.0,
+          "billed_kwh": 194693.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 263330.0,
+          "billed_kwh": 224160.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 305037.0,
+          "billed_kwh": 259890.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 334118.0,
+          "billed_kwh": 284532.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 351359.0,
+          "billed_kwh": 295972.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 332469.0,
+          "billed_kwh": 276251.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 290841.0,
+          "billed_kwh": 250997.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 259828.0,
+          "billed_kwh": 221298.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 236693.0,
+          "billed_kwh": 203436.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 241532.0,
+          "billed_kwh": 202230.0
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "name": "Cement Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 642,
+      "loss_rate": 0.147,
+      "collection_rate": 0.9534,
+      "outage_hours": 45.67,
+      "outage_count": 37,
+      "loading_ratio": 0.4562,
+      "billed_rs": 132892845.0,
+      "paid_rs": 126699689.0,
+      "unpaid_rs": 6193156.0,
+      "unbilled_kwh": 456436.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 230750.0,
+          "billed_kwh": 217534.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 221167.0,
+          "billed_kwh": 206787.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 236735.0,
+          "billed_kwh": 221321.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 267588.0,
+          "billed_kwh": 251144.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 309044.0,
+          "billed_kwh": 293242.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 362031.0,
+          "billed_kwh": 342087.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 340860.0,
+          "billed_kwh": 322005.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 128017.0,
+          "billed_kwh": 121457.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 292633.0,
+          "billed_kwh": 0.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 247154.0,
+          "billed_kwh": 227757.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 224609.0,
+          "billed_kwh": 214597.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 243758.0,
+          "billed_kwh": 229979.0
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "name": "Warehouse Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 568,
+      "loss_rate": 0.0436,
+      "collection_rate": 0.8969,
+      "outage_hours": 56.32,
+      "outage_count": 35,
+      "loading_ratio": 0.7967,
+      "billed_rs": 151816553.0,
+      "paid_rs": 136166136.0,
+      "unpaid_rs": 15650417.0,
+      "unbilled_kwh": 155690.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 251270.0,
+          "billed_kwh": 230558.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 229447.0,
+          "billed_kwh": 213560.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 276946.0,
+          "billed_kwh": 337230.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 282027.0,
+          "billed_kwh": 267785.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 322036.0,
+          "billed_kwh": 309789.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 364774.0,
+          "billed_kwh": 342046.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 366075.0,
+          "billed_kwh": 336940.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 346944.0,
+          "billed_kwh": 326269.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 335478.0,
+          "billed_kwh": 311255.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 289648.0,
+          "billed_kwh": 267179.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 249077.0,
+          "billed_kwh": 233618.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 258580.0,
+          "billed_kwh": 240383.0
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "name": "Dry Port Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 685,
+      "loss_rate": 0.0599,
+      "collection_rate": 0.888,
+      "outage_hours": 103.98,
+      "outage_count": 59,
+      "loading_ratio": 0.8388,
+      "billed_rs": 212801310.0,
+      "paid_rs": 188964280.0,
+      "unpaid_rs": 23837030.0,
+      "unbilled_kwh": 297956.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 0.0,
+          "billed_kwh": 342639.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 369208.0,
+          "billed_kwh": 321083.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 418483.0,
+          "billed_kwh": 366676.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 441935.0,
+          "billed_kwh": 400946.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 301812.0,
+          "billed_kwh": 256331.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 555838.0,
+          "billed_kwh": 482431.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 617179.0,
+          "billed_kwh": 531581.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 540776.0,
+          "billed_kwh": 469018.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 483268.0,
+          "billed_kwh": 421412.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 422945.0,
+          "billed_kwh": 373511.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 404897.0,
+          "billed_kwh": 351189.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 418318.0,
+          "billed_kwh": 359886.0
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "name": "Steel Yard Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 529,
+      "loss_rate": 0.0987,
+      "collection_rate": 0.9507,
+      "outage_hours": 85.9,
+      "outage_count": 59,
+      "loading_ratio": 0.8546,
+      "billed_rs": 125491973.0,
+      "paid_rs": 119300943.0,
+      "unpaid_rs": 6191030.0,
+      "unbilled_kwh": 302216.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 208940.0,
+          "billed_kwh": 190815.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 208029.0,
+          "billed_kwh": 186317.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 210045.0,
+          "billed_kwh": 190751.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 252301.0,
+          "billed_kwh": 226105.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 291362.0,
+          "billed_kwh": 261258.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 324146.0,
+          "billed_kwh": 291223.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 317184.0,
+          "billed_kwh": 288628.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 305400.0,
+          "billed_kwh": 271262.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 279126.0,
+          "billed_kwh": 254036.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 241710.0,
+          "billed_kwh": 214975.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 210567.0,
+          "billed_kwh": 188296.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 212136.0,
+          "billed_kwh": 195064.0
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "name": "Packaging Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 530,
+      "loss_rate": 0.1094,
+      "collection_rate": 0.8441,
+      "outage_hours": 53.5,
+      "outage_count": 32,
+      "loading_ratio": 0.6157,
+      "billed_rs": 166300473.0,
+      "paid_rs": 140378596.0,
+      "unpaid_rs": 25921877.0,
+      "unbilled_kwh": 449099.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 298470.0,
+          "billed_kwh": 263928.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 273864.0,
+          "billed_kwh": 244042.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 293656.0,
+          "billed_kwh": 265087.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 323982.0,
+          "billed_kwh": 283295.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 374701.0,
+          "billed_kwh": 328172.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 421115.0,
+          "billed_kwh": 372383.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 419000.0,
+          "billed_kwh": 378105.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 416874.0,
+          "billed_kwh": 377178.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 362961.0,
+          "billed_kwh": 330143.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 323128.0,
+          "billed_kwh": 284913.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 300159.0,
+          "billed_kwh": 263642.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 296270.0,
+          "billed_kwh": 264193.0
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "name": "Chemical Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 400,
+      "loss_rate": 0.0488,
+      "collection_rate": 0.9801,
+      "outage_hours": 47.38,
+      "outage_count": 35,
+      "loading_ratio": 0.4993,
+      "billed_rs": 136331422.0,
+      "paid_rs": 133618150.0,
+      "unpaid_rs": 2713272.0,
+      "unbilled_kwh": 153878.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 219505.0,
+          "billed_kwh": 207049.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 208268.0,
+          "billed_kwh": 201658.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 229716.0,
+          "billed_kwh": 215815.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 264662.0,
+          "billed_kwh": 250477.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 285699.0,
+          "billed_kwh": 270693.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 343957.0,
+          "billed_kwh": 333638.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 319735.0,
+          "billed_kwh": 298749.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 306555.0,
+          "billed_kwh": 288125.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 289116.0,
+          "billed_kwh": 277019.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 246782.0,
+          "billed_kwh": 239378.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 213576.0,
+          "billed_kwh": 203912.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 223512.0,
+          "billed_kwh": 210692.0
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "name": "Assembly Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 555,
+      "loss_rate": 0.0843,
+      "collection_rate": 0.9481,
+      "outage_hours": 51.45,
+      "outage_count": 40,
+      "loading_ratio": 0.5112,
+      "billed_rs": 180160862.0,
+      "paid_rs": 170806538.0,
+      "unpaid_rs": 9354324.0,
+      "unbilled_kwh": 364243.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 324335.0,
+          "billed_kwh": 277249.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 313882.0,
+          "billed_kwh": 270797.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 339894.0,
+          "billed_kwh": 289128.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 383070.0,
+          "billed_kwh": 324119.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 418046.0,
+          "billed_kwh": 357653.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 490176.0,
+          "billed_kwh": 422157.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 503472.0,
+          "billed_kwh": 416975.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 477023.0,
+          "billed_kwh": 403835.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 413368.0,
+          "billed_kwh": 355089.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 349632.0,
+          "billed_kwh": 288679.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 308790.0,
+          "billed_kwh": 261623.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 0.0,
+          "billed_kwh": 290141.0
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "name": "Cold Store Feeder",
+      "region": "Industrial",
+      "consumer_types": "Industrial / Commercial / Domestic",
+      "consumers": 604,
+      "loss_rate": 0.1088,
+      "collection_rate": 0.9199,
+      "outage_hours": 57.67,
+      "outage_count": 45,
+      "loading_ratio": 0.7945,
+      "billed_rs": 161664645.0,
+      "paid_rs": 148710763.0,
+      "unpaid_rs": 12953882.0,
+      "unbilled_kwh": 433901.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 285900.0,
+          "billed_kwh": 256303.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 276086.0,
+          "billed_kwh": 246068.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 290857.0,
+          "billed_kwh": 259172.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 324042.0,
+          "billed_kwh": 284348.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 358408.0,
+          "billed_kwh": 311586.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 434462.0,
+          "billed_kwh": 388401.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 406892.0,
+          "billed_kwh": 367715.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 411712.0,
+          "billed_kwh": 361923.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 352299.0,
+          "billed_kwh": 320615.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 296921.0,
+          "billed_kwh": 263731.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 265894.0,
+          "billed_kwh": 238586.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 285133.0,
+          "billed_kwh": 256257.0
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "name": "Hillview Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2454,
+      "loss_rate": 0.2234,
+      "collection_rate": 0.8806,
+      "outage_hours": 53.7,
+      "outage_count": 29,
+      "loading_ratio": 0.6437,
+      "billed_rs": 123040754.0,
+      "paid_rs": 108344958.0,
+      "unpaid_rs": 14695796.0,
+      "unbilled_kwh": 905842.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 287061.0,
+          "billed_kwh": 228001.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 266084.0,
+          "billed_kwh": 207858.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 289341.0,
+          "billed_kwh": 221489.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 332134.0,
+          "billed_kwh": 251219.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 384909.0,
+          "billed_kwh": 298555.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 434341.0,
+          "billed_kwh": 337411.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 417032.0,
+          "billed_kwh": 331142.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 416229.0,
+          "billed_kwh": 320158.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 351129.0,
+          "billed_kwh": 278115.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 309721.0,
+          "billed_kwh": 233400.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 272181.0,
+          "billed_kwh": 211296.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 294667.0,
+          "billed_kwh": 230343.0
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "name": "Lakeside Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2462,
+      "loss_rate": 0.2238,
+      "collection_rate": 0.8321,
+      "outage_hours": 56.8,
+      "outage_count": 37,
+      "loading_ratio": 0.7517,
+      "billed_rs": 95759066.0,
+      "paid_rs": 79676809.0,
+      "unpaid_rs": 16082257.0,
+      "unbilled_kwh": 708293.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 233921.0,
+          "billed_kwh": 176165.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 211652.0,
+          "billed_kwh": 163305.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 233635.0,
+          "billed_kwh": 175342.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 276157.0,
+          "billed_kwh": 215724.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 276157.0,
+          "billed_kwh": 215724.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 276157.0,
+          "billed_kwh": 215724.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 276157.0,
+          "billed_kwh": 215724.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 276157.0,
+          "billed_kwh": 215724.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 276157.0,
+          "billed_kwh": 215724.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 276157.0,
+          "billed_kwh": 215724.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 276157.0,
+          "billed_kwh": 215724.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 276157.0,
+          "billed_kwh": 215724.0
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "name": "Greenfield Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 1855,
+      "loss_rate": 0.2816,
+      "collection_rate": 0.8005,
+      "outage_hours": 63.6,
+      "outage_count": 43,
+      "loading_ratio": 0.7548,
+      "billed_rs": 76151792.0,
+      "paid_rs": 60959143.0,
+      "unpaid_rs": 15192649.0,
+      "unbilled_kwh": 763695.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 184918.0,
+          "billed_kwh": 130858.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 187185.0,
+          "billed_kwh": 137424.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 208034.0,
+          "billed_kwh": 149379.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 211082.0,
+          "billed_kwh": 148528.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 250728.0,
+          "billed_kwh": 171415.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 277986.0,
+          "billed_kwh": 205387.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 288086.0,
+          "billed_kwh": 210564.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 285170.0,
+          "billed_kwh": 201654.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 232532.0,
+          "billed_kwh": 169999.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 205850.0,
+          "billed_kwh": 145454.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 193133.0,
+          "billed_kwh": 141550.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 187031.0,
+          "billed_kwh": 135828.0
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "name": "Sunrise Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2725,
+      "loss_rate": 0.1356,
+      "collection_rate": 0.9031,
+      "outage_hours": 44.23,
+      "outage_count": 33,
+      "loading_ratio": 0.6378,
+      "billed_rs": 116696254.0,
+      "paid_rs": 105391678.0,
+      "unpaid_rs": 11304576.0,
+      "unbilled_kwh": 469023.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 242221.0,
+          "billed_kwh": 208259.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 227594.0,
+          "billed_kwh": 194806.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 251610.0,
+          "billed_kwh": 218251.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 281390.0,
+          "billed_kwh": 236750.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 332721.0,
+          "billed_kwh": 287507.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 348814.0,
+          "billed_kwh": 297323.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 359659.0,
+          "billed_kwh": 312222.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 349864.0,
+          "billed_kwh": 302411.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 301617.0,
+          "billed_kwh": 262725.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 270565.0,
+          "billed_kwh": 240094.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 233960.0,
+          "billed_kwh": 204056.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 260103.0,
+          "billed_kwh": 226691.0
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "name": "Maple Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 997,
+      "loss_rate": 0.3225,
+      "collection_rate": 0.7719,
+      "outage_hours": 54.65,
+      "outage_count": 35,
+      "loading_ratio": 0.6209,
+      "billed_rs": 36886868.0,
+      "paid_rs": 28474625.0,
+      "unpaid_rs": 8412243.0,
+      "unbilled_kwh": 449820.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 98137.0,
+          "billed_kwh": 64084.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 91786.0,
+          "billed_kwh": 62814.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 107330.0,
+          "billed_kwh": 74590.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 114572.0,
+          "billed_kwh": 77770.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 125401.0,
+          "billed_kwh": 83646.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 140896.0,
+          "billed_kwh": 93646.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 150682.0,
+          "billed_kwh": 106498.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 142334.0,
+          "billed_kwh": 98625.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 121063.0,
+          "billed_kwh": 81325.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 109371.0,
+          "billed_kwh": 72102.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 96559.0,
+          "billed_kwh": 65595.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 96524.0,
+          "billed_kwh": 64140.0
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "name": "Orchard Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 1919,
+      "loss_rate": 0.0058,
+      "collection_rate": 0.9413,
+      "outage_hours": 75.72,
+      "outage_count": 42,
+      "loading_ratio": 0.7579,
+      "billed_rs": 136695967.0,
+      "paid_rs": 128672982.0,
+      "unpaid_rs": 8022985.0,
+      "unbilled_kwh": 20949.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 0.0,
+          "billed_kwh": 239988.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 255177.0,
+          "billed_kwh": 229342.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 305829.0,
+          "billed_kwh": 277954.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 311201.0,
+          "billed_kwh": 278637.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 370275.0,
+          "billed_kwh": 335020.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 403163.0,
+          "billed_kwh": 355146.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 404233.0,
+          "billed_kwh": 365552.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 394727.0,
+          "billed_kwh": 463574.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 341882.0,
+          "billed_kwh": 306237.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 298839.0,
+          "billed_kwh": 266937.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 269784.0,
+          "billed_kwh": 242276.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 284331.0,
+          "billed_kwh": 257829.0
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "name": "Riverside Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 1307,
+      "loss_rate": 0.0878,
+      "collection_rate": 0.9205,
+      "outage_hours": 81.55,
+      "outage_count": 50,
+      "loading_ratio": 0.7551,
+      "billed_rs": 62917389.0,
+      "paid_rs": 57914127.0,
+      "unpaid_rs": 5003262.0,
+      "unbilled_kwh": 154946.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 118137.0,
+          "billed_kwh": 105750.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 120971.0,
+          "billed_kwh": 112147.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 128376.0,
+          "billed_kwh": 118991.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 143670.0,
+          "billed_kwh": 131800.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 165723.0,
+          "billed_kwh": 149153.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 181954.0,
+          "billed_kwh": 167454.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 192634.0,
+          "billed_kwh": 174749.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 178724.0,
+          "billed_kwh": 163500.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 150810.0,
+          "billed_kwh": 139020.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 132213.0,
+          "billed_kwh": 118604.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 125508.0,
+          "billed_kwh": 111974.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 126070.0,
+          "billed_kwh": 116702.0
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "name": "Valley Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 1531,
+      "loss_rate": 0.1511,
+      "collection_rate": 0.8847,
+      "outage_hours": 14.82,
+      "outage_count": 16,
+      "loading_ratio": 0.6597,
+      "billed_rs": 33363890.0,
+      "paid_rs": 29518398.0,
+      "unpaid_rs": 3845492.0,
+      "unbilled_kwh": 151837.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 138970.0,
+          "billed_kwh": 118537.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 141400.0,
+          "billed_kwh": 120961.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 147081.0,
+          "billed_kwh": 125724.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 175977.0,
+          "billed_kwh": 149545.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 192256.0,
+          "billed_kwh": 163783.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 209196.0,
+          "billed_kwh": 174493.0
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "name": "Meadow Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 2375,
+      "loss_rate": 0.2734,
+      "collection_rate": 0.7703,
+      "outage_hours": 74.05,
+      "outage_count": 51,
+      "loading_ratio": 0.6552,
+      "billed_rs": 140059573.0,
+      "paid_rs": 107888060.0,
+      "unpaid_rs": 32171513.0,
+      "unbilled_kwh": 1351982.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 352709.0,
+          "billed_kwh": 259501.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 319759.0,
+          "billed_kwh": 231984.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 353821.0,
+          "billed_kwh": 259199.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 397668.0,
+          "billed_kwh": 289303.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 483309.0,
+          "billed_kwh": 357091.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 521647.0,
+          "billed_kwh": 380466.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 499172.0,
+          "billed_kwh": 358179.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 508176.0,
+          "billed_kwh": 366094.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 433415.0,
+          "billed_kwh": 317203.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 380259.0,
+          "billed_kwh": 273420.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 332359.0,
+          "billed_kwh": 238656.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 362259.0,
+          "billed_kwh": 261475.0
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "name": "Pinewood Feeder",
+      "region": "Suburban",
+      "consumer_types": "Domestic / Commercial",
+      "consumers": 1768,
+      "loss_rate": 0.2891,
+      "collection_rate": 0.6903,
+      "outage_hours": 71.05,
+      "outage_count": 53,
+      "loading_ratio": 0.7844,
+      "billed_rs": 85560777.0,
+      "paid_rs": 59059715.0,
+      "unpaid_rs": 26501062.0,
+      "unbilled_kwh": 892922.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 217159.0,
+          "billed_kwh": 156776.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 204460.0,
+          "billed_kwh": 148767.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 225544.0,
+          "billed_kwh": 155762.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 261370.0,
+          "billed_kwh": 182363.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 287994.0,
+          "billed_kwh": 201086.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 321423.0,
+          "billed_kwh": 232756.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 325579.0,
+          "billed_kwh": 238533.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 301434.0,
+          "billed_kwh": 217085.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 267260.0,
+          "billed_kwh": 187487.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 235624.0,
+          "billed_kwh": 164259.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 209361.0,
+          "billed_kwh": 150740.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 230892.0,
+          "billed_kwh": 159564.0
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "name": "Canal Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 1833,
+      "loss_rate": 0.2691,
+      "collection_rate": 0.8066,
+      "outage_hours": 106.77,
+      "outage_count": 67,
+      "loading_ratio": 0.7664,
+      "billed_rs": 64047158.0,
+      "paid_rs": 51657654.0,
+      "unpaid_rs": 12389504.0,
+      "unbilled_kwh": 773925.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 191359.0,
+          "billed_kwh": 148555.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 174881.0,
+          "billed_kwh": 133883.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 193677.0,
+          "billed_kwh": 149289.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 217963.0,
+          "billed_kwh": 163832.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 265421.0,
+          "billed_kwh": 199921.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 299405.0,
+          "billed_kwh": 230863.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 283882.0,
+          "billed_kwh": 221319.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 273750.0,
+          "billed_kwh": 202726.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 291634.0,
+          "billed_kwh": 195009.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 235526.0,
+          "billed_kwh": 158632.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 214192.0,
+          "billed_kwh": 142973.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 233858.0,
+          "billed_kwh": 154621.0
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "name": "Windmill Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 2000,
+      "loss_rate": 0.2714,
+      "collection_rate": 0.8194,
+      "outage_hours": 67.4,
+      "outage_count": 52,
+      "loading_ratio": 0.748,
+      "billed_rs": 69518970.0,
+      "paid_rs": 56960896.0,
+      "unpaid_rs": 12558074.0,
+      "unbilled_kwh": 848712.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 201108.0,
+          "billed_kwh": 156964.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 207206.0,
+          "billed_kwh": 156420.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 210846.0,
+          "billed_kwh": 164706.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 255574.0,
+          "billed_kwh": 193815.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 276995.0,
+          "billed_kwh": 202493.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 311529.0,
+          "billed_kwh": 237675.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 311589.0,
+          "billed_kwh": 239208.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 308833.0,
+          "billed_kwh": 232420.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 301384.0,
+          "billed_kwh": 203024.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 268841.0,
+          "billed_kwh": 177928.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 237748.0,
+          "billed_kwh": 156523.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 235591.0,
+          "billed_kwh": 157356.0
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "name": "Harvest Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 1865,
+      "loss_rate": 0.1827,
+      "collection_rate": 0.8319,
+      "outage_hours": 66.48,
+      "outage_count": 49,
+      "loading_ratio": 0.4714,
+      "billed_rs": 86901658.0,
+      "paid_rs": 72290490.0,
+      "unpaid_rs": 14611168.0,
+      "unbilled_kwh": 636240.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 255843.0,
+          "billed_kwh": 192594.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 233855.0,
+          "billed_kwh": 178033.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 271742.0,
+          "billed_kwh": 208606.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 294409.0,
+          "billed_kwh": 227830.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 333896.0,
+          "billed_kwh": 257020.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 387568.0,
+          "billed_kwh": 301101.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 380280.0,
+          "billed_kwh": 294847.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 0.0,
+          "billed_kwh": 294361.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 393585.0,
+          "billed_kwh": 266728.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 324042.0,
+          "billed_kwh": 212554.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 297001.0,
+          "billed_kwh": 198519.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 310771.0,
+          "billed_kwh": 214559.0
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "name": "Tubewell Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 2507,
+      "loss_rate": 0.2622,
+      "collection_rate": 0.7732,
+      "outage_hours": 111.23,
+      "outage_count": 66,
+      "loading_ratio": 0.7612,
+      "billed_rs": 90746909.0,
+      "paid_rs": 70169488.0,
+      "unpaid_rs": 20577421.0,
+      "unbilled_kwh": 1057038.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 277164.0,
+          "billed_kwh": 217470.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 247083.0,
+          "billed_kwh": 186798.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 287523.0,
+          "billed_kwh": 215128.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 318392.0,
+          "billed_kwh": 248778.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 346926.0,
+          "billed_kwh": 269777.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 401065.0,
+          "billed_kwh": 307843.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 427954.0,
+          "billed_kwh": 329828.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 389866.0,
+          "billed_kwh": 300667.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 384693.0,
+          "billed_kwh": 258093.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 328237.0,
+          "billed_kwh": 221411.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 314545.0,
+          "billed_kwh": 209753.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 308253.0,
+          "billed_kwh": 209117.0
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "name": "Brick Kiln Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 852,
+      "loss_rate": 0.2814,
+      "collection_rate": 0.7545,
+      "outage_hours": 152.6,
+      "outage_count": 94,
+      "loading_ratio": 0.8433,
+      "billed_rs": 24937408.0,
+      "paid_rs": 18814139.0,
+      "unpaid_rs": 6123269.0,
+      "unbilled_kwh": 319816.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 77247.0,
+          "billed_kwh": 58729.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 74480.0,
+          "billed_kwh": 55761.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 79288.0,
+          "billed_kwh": 58414.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 88886.0,
+          "billed_kwh": 66271.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 104573.0,
+          "billed_kwh": 78511.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 108688.0,
+          "billed_kwh": 83118.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 117731.0,
+          "billed_kwh": 87174.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 112683.0,
+          "billed_kwh": 83951.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 112857.0,
+          "billed_kwh": 74169.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 92381.0,
+          "billed_kwh": 61584.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 82806.0,
+          "billed_kwh": 54565.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 84819.0,
+          "billed_kwh": 54376.0
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "name": "Well Side Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 1819,
+      "loss_rate": 0.2619,
+      "collection_rate": 0.7465,
+      "outage_hours": 94.07,
+      "outage_count": 59,
+      "loading_ratio": 0.7844,
+      "billed_rs": 84154462.0,
+      "paid_rs": 62820834.0,
+      "unpaid_rs": 21333628.0,
+      "unbilled_kwh": 978053.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 275075.0,
+          "billed_kwh": 196031.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 252445.0,
+          "billed_kwh": 180594.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 0.0,
+          "billed_kwh": 192888.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 324478.0,
+          "billed_kwh": 234745.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 348747.0,
+          "billed_kwh": 250408.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 392045.0,
+          "billed_kwh": 277958.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 387093.0,
+          "billed_kwh": 275586.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 385466.0,
+          "billed_kwh": 281537.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 392410.0,
+          "billed_kwh": 251218.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 353922.0,
+          "billed_kwh": 221043.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 314952.0,
+          "billed_kwh": 197450.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 307485.0,
+          "billed_kwh": 196607.0
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "name": "Pasture Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 1115,
+      "loss_rate": 0.1021,
+      "collection_rate": 0.9254,
+      "outage_hours": 62.77,
+      "outage_count": 48,
+      "loading_ratio": 0.5298,
+      "billed_rs": 55143597.0,
+      "paid_rs": 51027270.0,
+      "unpaid_rs": 4116327.0,
+      "unbilled_kwh": 211073.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 138934.0,
+          "billed_kwh": 125042.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 132730.0,
+          "billed_kwh": 121658.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 149797.0,
+          "billed_kwh": 187136.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 159942.0,
+          "billed_kwh": 143652.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 181764.0,
+          "billed_kwh": 164022.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 211533.0,
+          "billed_kwh": 194663.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 203027.0,
+          "billed_kwh": 184220.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 197071.0,
+          "billed_kwh": 180048.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 195251.0,
+          "billed_kwh": 156267.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 180131.0,
+          "billed_kwh": 146218.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 150654.0,
+          "billed_kwh": 119516.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 167266.0,
+          "billed_kwh": 134585.0
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "name": "Barrage Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 2255,
+      "loss_rate": 0.265,
+      "collection_rate": 0.7301,
+      "outage_hours": 57.08,
+      "outage_count": 46,
+      "loading_ratio": 0.5295,
+      "billed_rs": 69538502.0,
+      "paid_rs": 50767908.0,
+      "unpaid_rs": 18770594.0,
+      "unbilled_kwh": 821800.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 206631.0,
+          "billed_kwh": 157252.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 199635.0,
+          "billed_kwh": 156535.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 209455.0,
+          "billed_kwh": 159220.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 244214.0,
+          "billed_kwh": 182579.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 277609.0,
+          "billed_kwh": 214874.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 312193.0,
+          "billed_kwh": 242594.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 319743.0,
+          "billed_kwh": 240386.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 304864.0,
+          "billed_kwh": 242103.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 291384.0,
+          "billed_kwh": 192955.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 265338.0,
+          "billed_kwh": 173541.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 227195.0,
+          "billed_kwh": 153680.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 242531.0,
+          "billed_kwh": 163273.0
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "name": "Stonebridge Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 2687,
+      "loss_rate": 0.3221,
+      "collection_rate": 0.7483,
+      "outage_hours": 130.45,
+      "outage_count": 74,
+      "loading_ratio": 0.7854,
+      "billed_rs": 80100355.0,
+      "paid_rs": 59939036.0,
+      "unpaid_rs": 20161319.0,
+      "unbilled_kwh": 1246871.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 250969.0,
+          "billed_kwh": 181262.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 245728.0,
+          "billed_kwh": 175207.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 269731.0,
+          "billed_kwh": 188639.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 301875.0,
+          "billed_kwh": 222982.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 339552.0,
+          "billed_kwh": 237143.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 403670.0,
+          "billed_kwh": 286989.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 381505.0,
+          "billed_kwh": 269598.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 375758.0,
+          "billed_kwh": 268566.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 395021.0,
+          "billed_kwh": 242638.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 330751.0,
+          "billed_kwh": 200404.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 282179.0,
+          "billed_kwh": 169371.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 293744.0,
+          "billed_kwh": 180813.0
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "name": "Mango Grove Feeder",
+      "region": "Rural",
+      "consumer_types": "Domestic / Agricultural",
+      "consumers": 2112,
+      "loss_rate": 0.29,
+      "collection_rate": 0.6782,
+      "outage_hours": 108.65,
+      "outage_count": 71,
+      "loading_ratio": 0.7947,
+      "billed_rs": 61868180.0,
+      "paid_rs": 41957000.0,
+      "unpaid_rs": 19911180.0,
+      "unbilled_kwh": 829220.0,
+      "history": [
+        {
+          "month": "2025-01",
+          "supply_kwh": 208197.0,
+          "billed_kwh": 144230.0
+        },
+        {
+          "month": "2025-02",
+          "supply_kwh": 201883.0,
+          "billed_kwh": 141459.0
+        },
+        {
+          "month": "2025-03",
+          "supply_kwh": 0.0,
+          "billed_kwh": 144469.0
+        },
+        {
+          "month": "2025-04",
+          "supply_kwh": 234587.0,
+          "billed_kwh": 159594.0
+        },
+        {
+          "month": "2025-05",
+          "supply_kwh": 279280.0,
+          "billed_kwh": 192114.0
+        },
+        {
+          "month": "2025-06",
+          "supply_kwh": 297659.0,
+          "billed_kwh": 198300.0
+        },
+        {
+          "month": "2025-07",
+          "supply_kwh": 303652.0,
+          "billed_kwh": 214837.0
+        },
+        {
+          "month": "2025-08",
+          "supply_kwh": 310401.0,
+          "billed_kwh": 216509.0
+        },
+        {
+          "month": "2025-09",
+          "supply_kwh": 291667.0,
+          "billed_kwh": 178096.0
+        },
+        {
+          "month": "2025-10",
+          "supply_kwh": 269477.0,
+          "billed_kwh": 164392.0
+        },
+        {
+          "month": "2025-11",
+          "supply_kwh": 228818.0,
+          "billed_kwh": 137601.0
+        },
+        {
+          "month": "2025-12",
+          "supply_kwh": 234069.0,
+          "billed_kwh": 138869.0
+        }
+      ]
+    }
+  ]
+}

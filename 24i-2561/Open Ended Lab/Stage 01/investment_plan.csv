@@ -1,0 +1,11 @@
+feeder_id,feeder_name,region,option,cost,benefit_low,benefit_high,hours_avoided_low,hours_avoided_high,payback_years_low,payback_years_high,priority_rank,why_selected
+F40,Mango Grove Feeder,Rural,Transformer upgrade,15000000,182673.8323252507,284159.2947281677,22.586250000000003,35.134166666666665,82.11356716539731,52.78729317775542,1,"high losses, non-payment, long outages, overload"
+F39,Stonebridge Feeder,Rural,Smart metering,8000000,5744229.780601111,9847251.052459048,0.0,0.0,1.3927019470942597,0.8124094691383181,2,"high losses, non-payment, long outages, overload"
+F36,Well Side Feeder,Rural,Smart metering,8000000,7466769.800000001,12800176.800000003,0.0,0.0,1.0714137725258384,0.624991367306739,3,"high losses, non-payment, long outages"
+F30,Pinewood Feeder,Suburban,Smart metering,8000000,9275371.699999997,15900637.199999997,0.0,0.0,0.8624991276629919,0.5031244911367452,4,"high losses, non-payment"
+F34,Tubewell Feeder,Rural,Transformer upgrade,15000000,219143.3951869675,340889.72584639385,18.7725,29.201666666666664,68.44833259611765,44.00249952607564,6,"long outages, overload"
+F29,Meadow Feeder,Suburban,Anti-theft cabling,12000000,12180361.791172951,20300602.98528825,0.0,0.0,0.9851924110083775,0.5911154466050266,7,"high losses, non-payment"
+F29,Meadow Feeder,Suburban,Smart metering,8000000,11260029.549999999,19302907.8,0.0,0.0,0.7104777091815004,0.41444533035587516,7,"high losses, non-payment"
+F01,Clocktower Feeder,Central,Smart metering,8000000,4203725.400000002,7206386.400000004,0.0,0.0,1.903073878231912,1.1101264289686152,9,"non-payment, long outages, overload"
+F15,Dry Port Feeder,Industrial,Smart metering,8000000,8342960.499999993,14302217.999999989,0.0,0.0,0.9588922301621837,0.5593538009279404,15,"long outages, overload"
+F03,Museum Feeder,Central,Smart metering,8000000,9801729.17495484,16802964.299922585,0.0,0.0,0.8161825181256203,0.4761064689066118,19,non-payment
