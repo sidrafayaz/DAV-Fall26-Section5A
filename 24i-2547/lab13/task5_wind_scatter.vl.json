@@ -1,0 +1,126 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "title": {
+  "text": "Task 5 \u00b7 Wind speed vs PM2.5",
+  "subtitle": "each dot = one station-day \u00b7 stronger wind tends to sit with cleaner air",
+  "anchor": "start",
+  "font": "Georgia, serif",
+  "fontSize": 20,
+  "subtitleFont": "ui-monospace, Menlo, Consolas, monospace",
+  "subtitleFontSize": 11,
+  "subtitleColor": "#6b6557",
+  "color": "#1d2433",
+  "offset": 14
+ },
+ "background": "#f5efe4",
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelFont": "ui-monospace, Menlo, Consolas, monospace",
+   "titleFont": "ui-monospace, Menlo, Consolas, monospace",
+   "labelColor": "#1d2433",
+   "titleColor": "#1d2433",
+   "gridColor": "#e2d9c6",
+   "gridDash": [
+    2,
+    3
+   ],
+   "domainColor": "#1d2433",
+   "tickColor": "#1d2433",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titlePadding": 10
+  },
+  "legend": {
+   "labelFont": "ui-monospace, Menlo, Consolas, monospace",
+   "titleFont": "ui-monospace, Menlo, Consolas, monospace",
+   "labelColor": "#1d2433",
+   "titleColor": "#1d2433",
+   "symbolType": "square",
+   "orient": "top",
+   "direction": "horizontal"
+  },
+  "bar": {
+   "cornerRadiusEnd": 3
+  }
+ },
+ "data": {
+  "url": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/Week_12/RollNumber_Section/air_quality.csv",
+  "format": {
+   "type": "csv",
+   "parse": {
+    "date": "date",
+    "pm25": "number"
+   }
+  }
+ },
+ "width": 460,
+ "height": 320,
+ "transform": [
+  {
+   "filter": "isValid(datum.pm25)"
+  }
+ ],
+ "mark": {
+  "type": "point",
+  "filled": true,
+  "size": 55,
+  "opacity": 0.65,
+  "stroke": "#1d2433",
+  "strokeWidth": 0.4,
+  "tooltip": true
+ },
+ "encoding": {
+  "x": {
+   "field": "wind_speed_kmh",
+   "type": "quantitative",
+   "title": "wind speed (km/h)",
+   "scale": {
+    "zero": false
+   }
+  },
+  "y": {
+   "field": "pm25",
+   "type": "quantitative",
+   "title": "PM2.5"
+  },
+  "color": {
+   "field": "station",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Industrial Zone",
+     "City Center",
+     "Green Park"
+    ],
+    "range": [
+     "#d1495b",
+     "#e8a33d",
+     "#00798c"
+    ]
+   },
+   "title": "Station"
+  },
+  "tooltip": [
+   {
+    "field": "date",
+    "type": "temporal",
+    "format": "%d %b"
+   },
+   {
+    "field": "station",
+    "type": "nominal"
+   },
+   {
+    "field": "wind_speed_kmh",
+    "type": "quantitative"
+   },
+   {
+    "field": "pm25",
+    "type": "quantitative"
+   }
+  ]
+ }
+}

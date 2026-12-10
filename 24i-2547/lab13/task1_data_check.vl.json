@@ -1,0 +1,155 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "title": {
+  "text": "Task 1 \u00b7 Data health check",
+  "subtitle": "total rows vs missing pm25 readings",
+  "anchor": "start",
+  "font": "Georgia, serif",
+  "fontSize": 20,
+  "subtitleFont": "ui-monospace, Menlo, Consolas, monospace",
+  "subtitleFontSize": 11,
+  "subtitleColor": "#6b6557",
+  "color": "#1d2433",
+  "offset": 14
+ },
+ "background": "#f5efe4",
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelFont": "ui-monospace, Menlo, Consolas, monospace",
+   "titleFont": "ui-monospace, Menlo, Consolas, monospace",
+   "labelColor": "#1d2433",
+   "titleColor": "#1d2433",
+   "gridColor": "#e2d9c6",
+   "gridDash": [
+    2,
+    3
+   ],
+   "domainColor": "#1d2433",
+   "tickColor": "#1d2433",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titlePadding": 10
+  },
+  "legend": {
+   "labelFont": "ui-monospace, Menlo, Consolas, monospace",
+   "titleFont": "ui-monospace, Menlo, Consolas, monospace",
+   "labelColor": "#1d2433",
+   "titleColor": "#1d2433",
+   "symbolType": "square",
+   "orient": "top",
+   "direction": "horizontal"
+  },
+  "bar": {
+   "cornerRadiusEnd": 3
+  }
+ },
+ "data": {
+  "url": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/Week_12/RollNumber_Section/air_quality.csv",
+  "format": {
+   "type": "csv",
+   "parse": {
+    "date": "date",
+    "pm25": "number"
+   }
+  }
+ },
+ "width": 320,
+ "height": 120,
+ "transform": [
+  {
+   "calculate": "isValid(datum.pm25) ? 0 : 1",
+   "as": "missing"
+  },
+  {
+   "aggregate": [
+    {
+     "op": "count",
+     "as": "Total rows"
+    },
+    {
+     "op": "sum",
+     "field": "missing",
+     "as": "Missing pm25"
+    }
+   ]
+  },
+  {
+   "fold": [
+    "Total rows",
+    "Missing pm25"
+   ],
+   "as": [
+    "metric",
+    "value"
+   ]
+  }
+ ],
+ "encoding": {
+  "y": {
+   "field": "metric",
+   "type": "nominal",
+   "sort": [
+    "Total rows",
+    "Missing pm25"
+   ],
+   "title": null,
+   "axis": {
+    "labelFontSize": 13
+   }
+  },
+  "x": {
+   "field": "value",
+   "type": "quantitative",
+   "scale": {
+    "type": "sqrt"
+   },
+   "title": "count (sqrt scale)"
+  },
+  "color": {
+   "field": "metric",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Total rows",
+     "Missing pm25"
+    ],
+    "range": [
+     "#1d2433",
+     "#d1495b"
+    ]
+   },
+   "legend": null
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "height": 26
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 6,
+    "font": "Georgia, serif",
+    "fontSize": 22,
+    "fontWeight": "bold",
+    "color": "#1d2433"
+   },
+   "encoding": {
+    "text": {
+     "field": "value",
+     "type": "quantitative"
+    },
+    "color": {
+     "value": "#1d2433"
+    }
+   }
+  }
+ ]
+}

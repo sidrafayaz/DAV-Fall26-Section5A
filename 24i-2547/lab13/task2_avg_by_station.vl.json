@@ -1,0 +1,131 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "title": {
+  "text": "Task 2 \u00b7 Which station breathes worst?",
+  "subtitle": "average PM2.5, Aug\u2013Oct 2026 \u00b7 missing readings excluded",
+  "anchor": "start",
+  "font": "Georgia, serif",
+  "fontSize": 20,
+  "subtitleFont": "ui-monospace, Menlo, Consolas, monospace",
+  "subtitleFontSize": 11,
+  "subtitleColor": "#6b6557",
+  "color": "#1d2433",
+  "offset": 14
+ },
+ "background": "#f5efe4",
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelFont": "ui-monospace, Menlo, Consolas, monospace",
+   "titleFont": "ui-monospace, Menlo, Consolas, monospace",
+   "labelColor": "#1d2433",
+   "titleColor": "#1d2433",
+   "gridColor": "#e2d9c6",
+   "gridDash": [
+    2,
+    3
+   ],
+   "domainColor": "#1d2433",
+   "tickColor": "#1d2433",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titlePadding": 10
+  },
+  "legend": {
+   "labelFont": "ui-monospace, Menlo, Consolas, monospace",
+   "titleFont": "ui-monospace, Menlo, Consolas, monospace",
+   "labelColor": "#1d2433",
+   "titleColor": "#1d2433",
+   "symbolType": "square",
+   "orient": "top",
+   "direction": "horizontal"
+  },
+  "bar": {
+   "cornerRadiusEnd": 3
+  }
+ },
+ "data": {
+  "url": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/Week_12/RollNumber_Section/air_quality.csv",
+  "format": {
+   "type": "csv",
+   "parse": {
+    "date": "date",
+    "pm25": "number"
+   }
+  }
+ },
+ "width": 360,
+ "height": 240,
+ "transform": [
+  {
+   "filter": "isValid(datum.pm25)"
+  }
+ ],
+ "encoding": {
+  "x": {
+   "field": "station",
+   "type": "nominal",
+   "sort": "-y",
+   "title": null,
+   "axis": {
+    "labelAngle": 0,
+    "labelFontSize": 12
+   }
+  },
+  "y": {
+   "aggregate": "mean",
+   "field": "pm25",
+   "type": "quantitative",
+   "title": "mean PM2.5"
+  },
+  "color": {
+   "field": "station",
+   "type": "nominal",
+   "scale": {
+    "domain": [
+     "Industrial Zone",
+     "City Center",
+     "Green Park"
+    ],
+    "range": [
+     "#d1495b",
+     "#e8a33d",
+     "#00798c"
+    ]
+   },
+   "title": "Station",
+   "legend": null
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "tooltip": true
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "dy": -8,
+    "font": "ui-monospace, Menlo, Consolas, monospace",
+    "fontSize": 12,
+    "fontWeight": "bold",
+    "color": "#1d2433"
+   },
+   "encoding": {
+    "text": {
+     "aggregate": "mean",
+     "field": "pm25",
+     "type": "quantitative",
+     "format": ".1f"
+    },
+    "color": {
+     "value": "#1d2433"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "title": {
+  "text": "Task 3 \u00b7 Daily PM2.5 against the 75 alert limit",
+  "subtitle": "hover any line for date, station and value",
+  "anchor": "start",
+  "font": "Georgia, serif",
+  "fontSize": 20,
+  "subtitleFont": "ui-monospace, Menlo, Consolas, monospace",
+  "subtitleFontSize": 11,
+  "subtitleColor": "#6b6557",
+  "color": "#1d2433",
+  "offset": 14
+ },
+ "background": "#f5efe4",
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelFont": "ui-monospace, Menlo, Consolas, monospace",
+   "titleFont": "ui-monospace, Menlo, Consolas, monospace",
+   "labelColor": "#1d2433",
+   "titleColor": "#1d2433",
+   "gridColor": "#e2d9c6",
+   "gridDash": [
+    2,
+    3
+   ],
+   "domainColor": "#1d2433",
+   "tickColor": "#1d2433",
+   "labelFontSize": 11,
+   "titleFontSize": 11,
+   "titlePadding": 10
+  },
+  "legend": {
+   "labelFont": "ui-monospace, Menlo, Consolas, monospace",
+   "titleFont": "ui-monospace, Menlo, Consolas, monospace",
+   "labelColor": "#1d2433",
+   "titleColor": "#1d2433",
+   "symbolType": "square",
+   "orient": "top",
+   "direction": "horizontal"
+  },
+  "bar": {
+   "cornerRadiusEnd": 3
+  }
+ },
+ "data": {
+  "url": "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/Week_12/RollNumber_Section/air_quality.csv",
+  "format": {
+   "type": "csv",
+   "parse": {
+    "date": "date",
+    "pm25": "number"
+   }
+  }
+ },
+ "width": 640,
+ "height": 300,
+ "transform": [
+  {
+   "filter": "isValid(datum.pm25)"
+  }
+ ],
+ "layer": [
+  {
+   "mark": {
+    "type": "line",
+    "strokeWidth": 1.8,
+    "point": {
+     "size": 18,
+     "filled": true
+    },
+    "tooltip": true
+   },
+   "encoding": {
+    "x": {
+     "field": "date",
+     "type": "temporal",
+     "title": "date",
+     "axis": {
+      "format": "%d %b"
+     }
+    },
+    "y": {
+     "field": "pm25",
+     "type": "quantitative",
+     "title": "PM2.5"
+    },
+    "color": {
+     "field": "station",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "Industrial Zone",
+       "City Center",
+       "Green Park"
+      ],
+      "range": [
+       "#d1495b",
+       "#e8a33d",
+       "#00798c"
+      ]
+     },
+     "title": "Station"
+    },
+    "tooltip": [
+     {
+      "field": "date",
+      "type": "temporal",
+      "format": "%d %b %Y"
+     },
+     {
+      "field": "station",
+      "type": "nominal"
+     },
+     {
+      "field": "pm25",
+      "type": "quantitative",
+      "title": "PM2.5"
+     }
+    ]
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "limit": 75,
+      "label": "ALERT LIMIT 75"
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#1d2433",
+    "strokeDash": [
+     6,
+     4
+    ],
+    "strokeWidth": 1.6
+   },
+   "encoding": {
+    "y": {
+     "field": "limit",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "limit": 75,
+      "label": "ALERT LIMIT 75"
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dy": -7,
+    "x": 4,
+    "font": "ui-monospace, Menlo, Consolas, monospace",
+    "fontSize": 10,
+    "color": "#1d2433"
+   },
+   "encoding": {
+    "y": {
+     "field": "limit",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "label",
+     "type": "nominal"
+    }
+   }
+  }
+ ]
+}
