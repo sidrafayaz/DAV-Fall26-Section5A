@@ -1,0 +1,27 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "https://raw.githubusercontent.com/i242504-FatimaLaraib/Task13/refs/heads/main/air_quality.csv"
+  },
+  "transform": [
+    {
+      "joinaggregate": [
+        {"op": "count", "field": "pm25", "as": "valid_pm25"},
+        {"op": "valid", "field": "pm25", "as": "missing_pm25"}
+      ]
+    },
+    {"calculate": "datum.valid_pm25 + datum.missing_pm25", "as": "total_rows"},
+    {"window": [{"op": "row_number", "as": "row"}]},
+    {"filter": "datum.row == 1"},
+    {
+      "fold": ["total_rows", "valid_pm25", "missing_pm25"],
+      "as": ["category", "count"]
+    }
+  ],
+  "mark": "text",
+  "encoding": {
+    "y": {"field": "category", "type": "nominal"},
+    "text": {"field": "count", "type": "quantitative"}
+  },
+  "config": {}
+}

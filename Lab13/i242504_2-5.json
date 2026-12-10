@@ -1,0 +1,105 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "data": {
+    "url": "https://raw.githubusercontent.com/i242504-FatimaLaraib/Task13/refs/heads/main/air_quality.csv",
+    "format": {"type": "csv"}
+  },
+  "vconcat": [
+    {
+      "title": "Task 2: Average PM2.5 by Station",
+      "transform": [{"filter": "isValid(datum.pm25)"}],
+      "mark": "bar",
+      "encoding": {
+        "x": {
+          "field": "station",
+          "type": "nominal",
+          "sort": "-y",
+          "title": "Station"
+        },
+        "y": {
+          "aggregate": "mean",
+          "field": "pm25",
+          "type": "quantitative",
+          "title": "Average PM2.5"
+        },
+        "tooltip": [
+          {"field": "station", "type": "nominal"},
+          {"aggregate": "mean", "field": "pm25", "type": "quantitative"}
+        ]
+      }
+    },
+    {
+      "title": "Task 3: Daily PM2.5 Trend",
+      "transform": [{"filter": "isValid(datum.pm25)"}],
+      "layer": [
+        {
+          "mark": {"type": "line", "point": true},
+          "encoding": {
+            "x": {"field": "date", "type": "temporal", "title": "Date"},
+            "y": {"field": "pm25", "type": "quantitative", "title": "PM2.5"},
+            "color": {
+              "field": "station",
+              "type": "nominal",
+              "title": "Station"
+            },
+            "tooltip": [
+              {"field": "date", "type": "temporal"},
+              {"field": "station", "type": "nominal"},
+              {"field": "pm25", "type": "quantitative"}
+            ]
+          }
+        },
+        {
+          "mark": {"type": "rule", "color": "red", "strokeDash": [6, 4]},
+          "encoding": {"y": {"datum": 75}}
+        }
+      ]
+    },
+    {
+      "title": "Task 4: Monthly Average PM2.5 by Station",
+      "transform": [
+        {"filter": "isValid(datum.pm25)"},
+        {"timeUnit": "yearmonth", "field": "date", "as": "month"}
+      ],
+      "mark": "bar",
+      "encoding": {
+        "x": {"field": "month", "type": "temporal", "title": "Month"},
+        "y": {
+          "aggregate": "mean",
+          "field": "pm25",
+          "type": "quantitative",
+          "title": "Average PM2.5"
+        },
+        "xOffset": {"field": "station"},
+        "color": {"field": "station", "type": "nominal"},
+        "tooltip": [
+          {"field": "month", "type": "temporal"},
+          {"field": "station", "type": "nominal"},
+          {"aggregate": "mean", "field": "pm25", "type": "quantitative"}
+        ]
+      }
+    },
+    {
+      "title": "Task 5: Wind Speed vs PM2.5",
+      "transform": [
+        {"filter": "isValid(datum.pm25) && isValid(datum.wind_speed_kmh)"}
+      ],
+      "mark": {"type": "circle", "size": 60, "opacity": 0.7},
+      "encoding": {
+        "x": {
+          "field": "wind_speed_kmh",
+          "type": "quantitative",
+          "title": "Wind Speed (km/h)"
+        },
+        "y": {"field": "pm25", "type": "quantitative", "title": "PM2.5"},
+        "color": {"field": "station", "type": "nominal", "title": "Station"},
+        "tooltip": [
+          {"field": "station", "type": "nominal"},
+          {"field": "wind_speed_kmh", "type": "quantitative"},
+          {"field": "pm25", "type": "quantitative"}
+        ]
+      }
+    }
+  ],
+  "config": {}
+}
