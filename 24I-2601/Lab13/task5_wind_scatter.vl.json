@@ -1,0 +1,14 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Task 5: wind speed vs PM2.5 by station",
+  "data": {"url": "air_quality.csv"},
+  "width": 450, "height": 320,
+  "transform": [{"filter": "isValid(datum.pm25)"}],
+  "mark": {"type": "point", "filled": true, "opacity": 0.65, "tooltip": true},
+  "encoding": {
+    "x": {"field": "wind_speed_kmh", "type": "quantitative", "title": "Wind speed (km/h)"},
+    "y": {"field": "pm25", "type": "quantitative", "title": "PM2.5"},
+    "color": {"field": "station", "type": "nominal"},
+    "tooltip": [{"field": "date", "type": "temporal"}, {"field": "station"}, {"field": "pm25"}, {"field": "wind_speed_kmh"}, {"field": "temperature_c"}]
+  }
+}

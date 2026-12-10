@@ -1,0 +1,13 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Task 1: rows per station split by valid vs missing pm25 (inspect data_0 in Data Viewer for totals)",
+  "data": {"url": "air_quality.csv"},
+  "transform": [{"calculate": "isValid(datum.pm25) ? 'valid' : 'missing'", "as": "pm25_status"}],
+  "mark": "bar",
+  "encoding": {
+    "x": {"field": "station", "type": "nominal"},
+    "y": {"aggregate": "count", "type": "quantitative", "title": "Rows"},
+    "color": {"field": "pm25_status", "type": "nominal", "scale": {"domain": ["valid","missing"], "range": ["#4c78a8","#e45756"]}},
+    "tooltip": [{"field": "station"}, {"field": "pm25_status"}, {"aggregate": "count", "title": "rows"}]
+  }
+}
